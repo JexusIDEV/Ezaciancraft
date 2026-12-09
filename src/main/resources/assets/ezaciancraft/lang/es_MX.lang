@@ -84,6 +84,8 @@ tile.wirelessEssentiaInterface.0.name=Interfaz Inalámbrica de Salida de Esencia
 tile.wirelessEssentiaInterface.1.name=Interfaz Inalámbrica de Entrada de Esencia
 tile.etherealAccelerator.name=Acelerador Etéreo
 tile.advancedEssentiaStorage.name=Bloque Avanzado de Almacenamiento de Esencia
+tile.transparentTube.name=Tubo de Esencia Transparente
+tile.upgradedBufferTube.name=Tubo de Esencia Búfer Mejorado
 
 tile.aspectCrop.name=Cultivo de Aspecto
 
@@ -102,6 +104,12 @@ tile.magicAlloyJar.0.name=Tarro Reforzado de Aleación Mágica
 tile.magicAlloyJar.3.name=Tarro de Aleación Mágica Singular
 item.tile.magicAlloyJar.name=Tarro de Aleación Mágica con Esencia
 item.tile.magicAlloyJar.void.name=Tarro de Aleación Mágica Singular con Esencia
+
+###reservoirs
+tile.shadowVoidMetalReservoir.name=Reservorio de Esencia de Metal Vacío Ensombrecido
+tile.shadowVoidMetalReservoir.0.name=Reservorio de Esencia Lleno de Metal Vacío Ensombrecido
+tile.magicAlloyReservoir.name=Reservorio de Esencia de Aleación Mágica
+tile.magicAlloyReservoir.0.name=Reservorio de Esencia Lleno de Aleación Mágica
 
 #research and related
 ##category title
@@ -147,13 +155,16 @@ tc.research_text.SHADOW_VOID_METAL=Oscureciendo el mismo vacío...
 tc.research_name.SHADOW_VOID_METAL_JAR=Tarros de Metal Vacío Ensombrecido
 tc.research_text.SHADOW_VOID_METAL_JAR=Un corazón esencial sin hueco...
 
+tc.research_name.SHADOW_VOID_METAL_RESERVOIR=Reservorio de Metal Vacío Ensombrecido
+tc.research_text.SHADOW_VOID_METAL_RESERVOIR=El poder de la capacidad
+
 tc.research_name.ELEMENTAL_VOID_TOOLS=Herramientas Elementales del Vacío
 tc.research_text.ELEMENTAL_VOID_TOOLS=¡Más Poderoso que nunca!
 
 tc.research_name.ELEMENTAL_VOID_SWORD=La Espada del Vacío de Céfiro
 tc.research_text.ELEMENTAL_VOID_SWORD=Creo que Céfiro no estaría contento...
 
-tc.research_name.SHADOW_VOID_METAL_ARMOR_ROBES=Ropajes de Taumaturgo de Metal Vacío Enosmbrecido
+tc.research_name.SHADOW_VOID_METAL_ARMOR_ROBES=Ropajes de Taumaturgo de Metal Vacío Ensombrecido
 tc.research_text.SHADOW_VOID_METAL_ARMOR_ROBES=Consume tu cerebro y locura...
 
 tc.research_name.PRIMAL_VOID_STAFF_OF_RECONSTRUCTION=El Bastón Primigenio
@@ -195,6 +206,9 @@ tc.research_text.MAGIC_ALLOY_FORTRESS_ARMOR=¡Se Inquebrantable!
 tc.research_name.MAGIC_ALLOY_JAR=Tarros de Aleación Mágica
 tc.research_text.MAGIC_ALLOY_JAR=¿Siquiera esto tiene sentido?
 
+tc.research_name.MAGIC_ALLOY_RESERVOIR=Reservorio de Aleación Mágica
+tc.research_text.MAGIC_ALLOY_RESERVOIR=Irremediable
+
 tc.research_name.ADVANCED_ESSENTIA_STORAGE=Almacenamiento Avanzado de Esencia
 tc.research_text.ADVANCED_ESSENTIA_STORAGE=¡Infinidad Absoluta!
 
@@ -206,7 +220,7 @@ ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.1=§lNota: ESTO ES LORE QUE PRE
 ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.2=El constructo mágico está construido en base a una capa de la existencia, el cual esta enlazada con la realidad actual, esto da entender que la magia esta contactada con la cuántica en la capa física, los cuales estos se manifiestan como una manera de ver ciencia extraña.<BR>Sin embargo, estas capas no están siempre en sincronía, lo que hace que casi nada tenga magia u ocurrencias sobrenaturales en otros sitios. Los ezacianos lo que hicieron es crear este alfabeto-lenguaje que sirve también para el casteo de hechizos, así como escritura principal de toda la especie.
 ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.3=Todo con el fin de poder sincronizar estas dos capas correctamente y mantenerlo en un orden estable.<BR><LINE><BR>En cuanto a la energía Vis, sabes que está conformada por los cuatro elementos y dos regidores de la existencia. Ejemplo, los Nodos son una manifestación asíncrona funcional de la misma vis y sus compuestos, no genera terreno 100% mágico, pero provee acceso a este recurso para tus necesidades, por algo existen por todas partes y absorben e interpretan la vis en par a su terreno y bioma.<BR>Gracias a este contacto parcial, es porque puedes hacer magia, y los ezacianos lo sabían muy bien…
 ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.4=La esencia se puede decir que es la manifestación de la vis en su forma abstracta como líquido, el cual debe ser manejado por sus tuberías o jarrones correspondientes para que no se alteren con el ambiente de la capa física. Esto con el poder de la vis de Agua con estos artefactos y el poder del Orden.
-ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.5=dea
+ezaciancraft.research_page.MAGIC_AT_PHYSIC_WORLD.5=Nueva información pronto...
 
 ezaciancraft.research_page.DECORATIVE_BLOCKS.1=Esta entrada muestra todas las recetas posibles para crear bloques decorativos del mod, algunas recetas requieren de algo de progresión y parcial spoiler para poderse craftear, pero por lo menos con esto vas a tener algo bonito o diseños interesantes con que decorar tu base.
 
@@ -247,6 +261,7 @@ ezaciancraft.research_page.SHADOW_VOID_METAL.1=Las sombras, tu mente, la realida
 ezaciancraft.research_page.SHADOW_VOID_METAL.2=El Metal vacío ensombrecido, es un material que replica las propiedades del metal vacío original, con la diferencia de que este puede albergar magia de forma más estable a diferencia del original. Su contacto con la misma sombra y vacío hace que el material pueda potenciar la magia de las herramientas normales y otros artefactos.<BR>Sin embargo, esto hace que la corrupción y la magia presente hace que este hace propenso a propagar el Warp del usuario a niveles alarmantes, por lo que es propenso a volverse loco con el uso prolongado.<BR>Aun así, sabes que estas satisfecho con una creación hecha para el mismo Eldritch y Realidad misma…
 
 ezaciancraft.research_page.SHADOW_VOID_METAL_JAR.1=Al final, lo del reservoir no acabo siendo la gran cosa y el jarrón de cristalio insuficiente; §o¿256? es muy poco para mi,§r con este nuevo material que retiene muy bien la magia, pensaste en una manera de poder crear un jarrón que pueda almacenar una cantidad aterradora de esencia en un solo tarro, y afortunadamente fue todo un éxito.<BR>Este tarro es capaz de almacenar §l1024§r de §l§nesencia en total§r de §l§nun solo tipo§r. No se sabe porque tener tanto, pero ahí lo tienes...<BR>Su función sigue siendo igual a la de un tarro reforzado normal.
+ezaciancraft.research_page.SHADOW_VOID_METAL_RESERVOIR.1=Como era de esperarse, al final acabaste replicando la misma idea de los jarrones a los reservoir que ya habias investigado, la teoria no cambia mucho para poder contener varias esencias de forma estable en uno solo.<BR>Con esto pudiste crear un reservoir con una capacidad de 8192 unidades de esencia de cualquier tipo, definitivamente toda una revolución.
 
 ezaciancraft.research_page.ELEMENTAL_VOID_TOOLS.1=Gracias al descubrimiento del §lMetal Vacío Ensombrecido§r y la §lPerla Primordial§r, te das cuenta de que con esos materiales podrías crear algo simplemente §oinexpugnable§r.<BR>Y es la creación de la versión §lmejorada y oscurecida§r de las §lHerramientas Elementales§r, estas cuentan con modos que permiten una §lversatilidad§r mas completa como herramientas, y también la §lrecuperación del daño§r que posee el Metal Vacío original. También estas siguen conservando su §l§ofuncionalidad original§r, como si nada §ohubiese cambiado§r… §cRevisar hasta el final, para los modos...§r§0
 ezaciancraft.research_page.ELEMENTAL_VOID_TOOLS.2=     §l§nModos de Herramienta§r<BR>§l§n§2(1) Modo Verde (Individual)§r§0<BR>Este modo solo rompe de bloque por bloque Individual.<BR>§l§n§c(2) Modo Rojo (Área)§r§0<BR>Este modo rompe bloques en un Área de 5x5, dejando centro poco arriba de la cabeza del Taumaturgo.<BR>§l§n§9(3) Modo Azul (Línea-Árbol)§r§0<BR>Este modo rompe bloques en Línea recta por longitud de 10, en la dirección que se este viendo o cara del bloque. Si es un hacha, en este caso será el modo de Árbol, el cual puede romper uno completo en un solo bloque.<BR>
@@ -276,6 +291,7 @@ ezaciancraft.research_page.MAGIC_ALLOY_TRAVELLER_BOOTS.1=Como es de esperarse, t
 ezaciancraft.research_page.MAGIC_ALLOY_FORTRESS_ARMOR.1=Con la aleación mágica en tus manos, te das cuenta de que con esto puedes infusionar tu armadura de fortaleza con este material, generando una resistencia absurda y durable para dolosas y complicadas batallas con hordas grandes de enemigos. La armadura conserva una regeneración pasiva más lenta que el mismo metal vacío y el ensombrecido, pero se compensa con su dureza y durabilidad; Lo malo de esto es que sufrirás de algo de Warp, pero conviene tener la locura del momento para arrasar cualquier qué.
 
 ezaciancraft.research_page.MAGIC_ALLOY_JAR.1=Finalmente con tu nuevo material y algo de esfuerzo, has creado algo absurdo, un tarro que puede guardar máximo de 8192 de esencia total de un solo tipo, porque se requeriría tener TANTA esencia, ni se sabe, pero espero que con esto ya te puedas sentir lleno...
+ezaciancraft.research_page.MAGIC_ALLOY_RESERVOIR.1=No enserio. ¿Porque te haces esto?<BR>Qué va, por lo menos puedes guardar 16384 de esencia de cualquier tipo por lo menos...
 
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.1=Despues de pensarlo demasiado, decidiste crear algo completamente necesario pero desquiciado a partes iguales, te pusiste a ver los bloques de alquimia y se te ocurrio el mejorar los bloques que usaste para crear el Horno Avanzado de Esencia.<BR>Y con eso acabaste con tu investigación el crear la versión experta, el cual es una amalgamación compuesta de las anteriores que permiten todo tipo de funciones y filtros.
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.2=Requeriste del uso de todos tus nuevos recursos para crearlo y con esto se te vino a la idea el usar este bloque para crear el alamacenamiento que simplemente deseate y que no te dejaba dormir.<BR>Áun asi, es posbile que este nuevo constructo pueda ser usado para otras cosas a futuro.

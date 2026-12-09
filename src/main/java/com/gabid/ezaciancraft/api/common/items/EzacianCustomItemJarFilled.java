@@ -10,11 +10,13 @@ import net.minecraft.world.World;
 import com.gabid.ezaciancraft.api.common.blocks.EzacianCustomBlockJar;
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableTE;
 
+import lombok.Getter;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.common.blocks.BlockJar;
 import thaumcraft.common.blocks.ItemJarFilled;
 
+@Getter
 public class EzacianCustomItemJarFilled extends ItemJarFilled {
 
     private final EzacianCustomBlockJar blockJar;
@@ -112,7 +114,4 @@ public class EzacianCustomItemJarFilled extends ItemJarFilled {
         }
     }
 
-    public EzacianCustomBlockJar getBlockJar() {
-        return this.blockJar;
-    }
 }

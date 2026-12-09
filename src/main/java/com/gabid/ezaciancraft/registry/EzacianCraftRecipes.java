@@ -10,9 +10,11 @@ import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_FORTRESS_ARMOR_HELMET;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_FORTRESS_ARMOR_LEGGINGS;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_JAR;
+import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_RESERVOIR;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_TRAVELLER_BOOTS;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_ALCHEMY_FURNACE;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_JAR;
+import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_RESERVOIR;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_CHESTPLATE;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_HELMET;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_LEGGINGS;
@@ -247,6 +249,15 @@ public class EzacianCraftRecipes {
                 new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(), 1, 0),
                 new AspectList().add(ORDER, 1)
                     .add(METAL, 1)));
+
+        EzacianCraftResearches.recipes.put(
+            "crudeCrystalyiumIngotDupe",
+            ThaumcraftApi.addCrucibleRecipe(
+                "CRYSTALYIUM",
+                new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceMetal(), 2, 0),
+                new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceMetal(), 1, 0),
+                new AspectList().add(ORDER, 2)
+                    .add(REPLICATIO, 1)));
 
         // shadow void
         EzacianCraftResearches.recipes.put(
@@ -722,6 +733,66 @@ public class EzacianCraftRecipes {
                     new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2),
                     new ItemStack(EzacianCraftResources.shadowVoidMetalResources.getResourceMetal(), 1, 0),
                     new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2) }));
+
+        //reservoirs
+        EzacianCraftResearches.recipes.put(
+            UNLOCALE_SHADOW_VOID_METAL_RESERVOIR,
+            ThaumcraftApi.addInfusionCraftingRecipe(
+                "SHADOW_VOID_METAL_RESERVOIR",
+                new ItemStack(EzacianCraftBlocks.shadowVoidMetalReservoir, 1, 0),
+                16,
+                new AspectList().add(WATER, 128)
+                    .add(MAGIC, 64)
+                    .add(TAINT, 16)
+                    .add(ORDER, 128)
+                    .add(AURA, 128)
+                    .add(VOID, 64)
+                    .add(SPAZIO, 128),
+                new ItemStack(ConfigBlocks.blockEssentiaReservoir, 1, 0),
+                new ItemStack[] {
+                    new ItemStack(EzacianCraftResources.shadowVoidMetalResources.getResourceMetal(), 1, 0),
+                    new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2),
+                    new ItemStack(EzacianCraftBlocks.shadowVoidMetalJar, 1, 0),
+                    new ItemStack(ConfigBlocks.blockTube, 1, 4),
+                    new ItemStack(EzacianCraftResources.shadowVoidMetalResources.getResourceMetal(), 1, 0),
+                    new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2),
+                    new ItemStack(EzacianCraftBlocks.shadowVoidMetalJar, 1, 0),
+                    new ItemStack(ConfigBlocks.blockTube, 1, 4)}));
+
+        EzacianCraftResearches.recipes.put(
+            UNLOCALE_MAGIC_ALLOY_RESERVOIR,
+            ThaumcraftApi.addInfusionCraftingRecipe(
+                "MAGIC_ALLOY_RESERVOIR",
+                new ItemStack(EzacianCraftBlocks.magicAlloyReservoir, 1, 0),
+                10,
+                new AspectList().add(WATER, 512)
+                    .add(MAGIC, 256)
+                    .add(ORDER, 256)
+                    .add(AURA, 256)
+                    .add(VOID, 128)
+                    .add(SPAZIO, 256),
+                new ItemStack(EzacianCraftBlocks.shadowVoidMetalReservoir, 1, 0),
+                new ItemStack[] {
+                    new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2),
+                    new ItemStack(ConfigBlocks.blockTube, 1, 4),
+
+                    new ItemStack(EzacianCraftItems.ezacianPlates, 1, 0),
+
+                    new ItemStack(EzacianCraftBlocks.magicAlloyJar, 1, 0),
+                    new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9),
+
+                    new ItemStack(EzacianCraftItems.ezacianPlates, 1, 0),
+
+                    new ItemStack(ConfigBlocks.blockCosmeticOpaque, 1, 2),
+                    new ItemStack(ConfigBlocks.blockTube, 1, 4),
+
+                    new ItemStack(EzacianCraftItems.ezacianPlates, 1, 0),
+
+                    new ItemStack(EzacianCraftBlocks.magicAlloyJar, 1, 0),
+                    new ItemStack(ConfigBlocks.blockMetalDevice, 1, 3),
+
+                    new ItemStack(EzacianCraftItems.ezacianPlates, 1, 0)
+                    }));
 
         // *magic alloy
         EzacianCraftResearches.recipes.put(

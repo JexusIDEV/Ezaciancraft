@@ -3,6 +3,8 @@ package com.gabid.ezaciancraft.common.blocks.tileentity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.gabid.ezaciancraft.common.blocks.machine.BlockUpgradedBufferTube;
+
 import lombok.Getter;
 import lombok.Setter;
 import thaumcraft.api.ThaumcraftApiHelper;
@@ -19,13 +21,14 @@ public class TileEntityUpgradedBufferTube extends TileTubeBuffer {
 
     public TileEntityUpgradedBufferTube() {}
 
-    public int addToContainer(Aspect asp, int amount) {
+    @Override
+    public int addToContainer(Aspect aspect, int amount) {
         if (amount != 1) {
             return amount;
         } else if (this.aspects.visSize() < this.maxAmount) {
-            this.aspects.add(asp, amount);
+            this.aspects.add(aspect, amount);
             this.markDirty();
-            this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
+            this.syncContents();
             return 0;
         } else {
             return amount;
@@ -35,35 +38,38 @@ public class TileEntityUpgradedBufferTube extends TileTubeBuffer {
     @Override
     public void updateEntity() {
         ++this.ticks;
-        if (this.ticks < 0 || this.ticks % 20 == 0) {
+        if (this.ticks < 0) {
+            this.ticks = 0;
+        }
+        if (this.ticks % 20 == 0) {
             this.getBellows();
         }
 
-        if (!this.worldObj.isRemote && this.ticks % 5 == 0) {
-            int amount = this.aspects.visSize();
-            if (amount < this.maxAmount) {
-                this.fillBuffer();
+        if (!this.worldObj.isRemote && this.ticks % 5 == 0 && this.aspects.visSize() < this.maxAmount) {
+            this.fillFromNeighbours();
+        }
+    }
+
+    private void fillFromNeighbours() {
+        for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+            TileEntity tile = ThaumcraftApiHelper
+                .getConnectableTile(this.worldObj, this.xCoord, this.yCoord, this.zCoord, dir);
+            if (tile instanceof IEssentiaTransport) {
+                IEssentiaTransport transport = (IEssentiaTransport) tile;
+                if (transport.getEssentiaAmount(dir.getOpposite()) > 0
+                    && transport.getSuctionAmount(dir.getOpposite()) < this.getSuctionAmount(dir)
+                    && this.getSuctionAmount(dir) >= transport.getMinimumSuction()) {
+                    Aspect aspect = transport.getEssentiaType(dir.getOpposite());
+                    this.addToContainer(aspect, transport.takeEssentia(aspect, 1, dir.getOpposite()));
+                    return;
+                }
             }
         }
     }
 
-    private void fillBuffer() {
-        TileEntity te;
-        IEssentiaTransport transport;
-        ForgeDirection[] directions = ForgeDirection.VALID_DIRECTIONS;
-
-        for (ForgeDirection dir : directions) {
-            te = ThaumcraftApiHelper.getConnectableTile(this.worldObj, this.xCoord, this.yCoord, this.zCoord, dir);
-            if (te != null) {
-                transport = (IEssentiaTransport) te;
-                if (transport.getEssentiaAmount(dir.getOpposite()) > 0
-                    && transport.getSuctionAmount(dir.getOpposite()) < this.getSuctionAmount(dir)
-                    && this.getSuctionAmount(dir) >= transport.getMinimumSuction()) {
-                    Aspect ta = transport.getEssentiaType(dir.getOpposite());
-                    this.addToContainer(ta, transport.takeEssentia(ta, 1, dir.getOpposite()));
-                    return;
-                }
-            }
+    private void syncContents() {
+        if (this.worldObj != null && !this.worldObj.isRemote) {
+            this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
         }
     }
 }

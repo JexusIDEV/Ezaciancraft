@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "com.gabid.ezaciancraft.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.ezaciancraft.refmap.json",
+  "target": "@env(DEFAULT)",
+  "mixins": [
+  ],
+  "client": [
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

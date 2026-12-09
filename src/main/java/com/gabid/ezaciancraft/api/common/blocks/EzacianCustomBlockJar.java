@@ -21,6 +21,8 @@ import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFilla
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableVoidTE;
 import com.gabid.ezaciancraft.api.common.items.EzacianCustomItemJarFilled;
 
+import lombok.Getter;
+import lombok.Setter;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IEssentiaContainerItem;
@@ -28,12 +30,18 @@ import thaumcraft.common.blocks.BlockJar;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.items.ItemEssence;
 
+@Getter
+@Setter
 public class EzacianCustomBlockJar extends BlockJar {
 
     private final String materialNameJar;
     private final String modidRoot;
     protected int newEssentiaMaxAmount;
 
+    /// @param _newEssentiaMaxAmount how much can handle the jar of a single aspect
+    /// @param _materialNameJar the main name to represent and locate the jar resources
+    /// @param _modidRoot The mod id what locates the path of the texture to load
+    /// @param tabToRegister where tab applied to register the item-block in creative mode
     public EzacianCustomBlockJar(int _newEssentiaMaxAmount, String _materialNameJar, String _modidRoot,
         CreativeTabs tabToRegister) {
         this.newEssentiaMaxAmount = _newEssentiaMaxAmount;
@@ -309,13 +317,5 @@ public class EzacianCustomBlockJar extends BlockJar {
             }
         }
         return true;
-    }
-
-    public int getNewEssentiaMaxAmount() {
-        return this.newEssentiaMaxAmount;
-    }
-
-    public void setNewEssentiaMaxAmount(int max) {
-        this.newEssentiaMaxAmount = max;
     }
 }

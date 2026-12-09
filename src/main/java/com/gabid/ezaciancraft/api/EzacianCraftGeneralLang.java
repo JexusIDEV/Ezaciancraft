@@ -60,13 +60,20 @@ public class EzacianCraftGeneralLang {
     public static String UNLOCALE_WIRELESS_ESSENTIA_INTERFACE = "wirelessEssentiaInterface";
     public static String UNLOCALE_ADVANCED_ESSENTIA_STORAGE = "advancedEssentiaStorage";
     public static String UNLOCALE_ETHEREAL_ACCELERATOR = "etherealAccelerator";
+
     public static String UNLOCALE_CRYSTALYIUM_JAR = "crystalyiumJar";
     public static String UNLOCALE_SHADOW_VOID_METAL_JAR = "shadowVoidMetalJar";
     public static String UNLOCALE_MAGIC_ALLOY_JAR = "magicAlloyJar";
+
+    public static String UNLOCALE_SHADOW_VOID_METAL_RESERVOIR = "shadowVoidMetalReservoir";
+    public static String UNLOCALE_MAGIC_ALLOY_RESERVOIR = "magicAlloyReservoir";
+
     public static String UNLOCALE_UPGRADED_BUFFER_TUBE = "upgradedBufferTube";
+    public static String UNLOCALE_TRANSPARENT_TUBE = "transparentTube";
 
     // *meta-tile blocks
     public static String UNLOCALE_CUSTOM_BASE_JAR = "customBaseJar";
+    public static String UNLOCALE_CUSTOM_BASE_RESERVOIR = "customBaseReservoir";
 
     public static String UNLOCALE_ALCHEMY_BLOCK_EXPERT = "alchemyBlockExpert";
 

@@ -1,5 +1,6 @@
 package com.gabid.ezaciancraft.registry;
 
+import com.gabid.ezaciancraft.api.aspects.ChangeableColoredAspect;
 import com.gabid.ezaciancraft.api.aspects.EzacianAspect;
 
 import thaumcraft.api.aspects.Aspect;
@@ -42,8 +43,12 @@ public class EzacianCraftAspects {
         1);
 
     // the true compound needs a complex machine to produce it
-    // public static final Aspect PRIMORDIUM = new ChangeableColoredAspect("primordium", 0xff0000, null, 1,
-    // ChangeableColoredAspect.SOFT_RAINBOW);
+    public static final Aspect PRIMORDIUM = new ChangeableColoredAspect(
+        "primordium",
+        0xff0000,
+        null,
+        1,
+        ChangeableColoredAspect.SOFT_RAINBOW);
 
     public static void initAspects() {
 

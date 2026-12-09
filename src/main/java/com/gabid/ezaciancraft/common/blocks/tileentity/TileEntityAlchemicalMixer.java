@@ -1,12 +1,9 @@
 package com.gabid.ezaciancraft.common.blocks.tileentity;
 
-import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.FIRST_ASPECT_IN;
-import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.OUTPUT_ASPECT;
-import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.SECOND_ASPECT_IN;
-import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.TE_META_FACING;
+import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.*;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.mixerBaseProcessingTimeSpeed;
 
-import java.awt.Color;
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +13,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import org.lwjgl.util.vector.Vector3f;
 
-import com.gabid.ezaciancraft.api.MachineTypeStates;
+import com.gabid.ezaciancraft.api.EMachineTypeStates;
 import com.gabid.ezaciancraft.api.aspects.AspectHelper;
 
 import thaumcraft.api.ThaumcraftApiHelper;
@@ -45,7 +42,7 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
     private int aspectProcessingTime = 0;
     private final int maxAspectProcessingTime = mixerBaseProcessingTimeSpeed;
 
-    public MachineTypeStates state = MachineTypeStates.IDLE;
+    public EMachineTypeStates state = EMachineTypeStates.IDLE;
 
     public TileEntityAlchemicalMixer() {
         colors = new ArrayList<>(3);
@@ -75,7 +72,7 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
         this.aspectOutput = Aspect.getAspect(nbttagcompound.getString(OUTPUT_ASPECT));
         this.metaFacing = nbttagcompound.getInteger(TE_META_FACING);
         this.facing = ForgeDirection.getOrientation(this.metaFacing);
-        this.state = MachineTypeStates.values()[(nbttagcompound.getInteger("State"))];
+        this.state = EMachineTypeStates.values()[(nbttagcompound.getInteger("State"))];
 
         super.readCustomNBT(nbttagcompound);
     }
@@ -546,7 +543,7 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
             boolean powered = this.isGettingRedstonePower();
 
             if (powered) {
-                this.state = MachineTypeStates.PAUSED;
+                this.state = EMachineTypeStates.PAUSED;
                 return;
             }
 
@@ -557,16 +554,16 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
             }
 
             if (this.aspectInput1 == null || this.aspectInput2 == null) {
-                this.state = MachineTypeStates.IDLE;
+                this.state = EMachineTypeStates.IDLE;
                 this.aspectProcessingTime = 0;
                 return;
             } else {
                 if (!AspectHelper.compoundExists(this.aspectInput1, this.aspectInput2)) {
-                    this.state = MachineTypeStates.IDLE;
+                    this.state = EMachineTypeStates.IDLE;
                     this.aspectProcessingTime = 0;
                     return;
                 } else {
-                    this.state = MachineTypeStates.WORKING;
+                    this.state = EMachineTypeStates.WORKING;
                     if (this.aspectProcessingTime <= 0) {
                         this.aspectProcessingTime = maxAspectProcessingTime;
                     }
@@ -596,7 +593,7 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
                 this.rotationSpeed -= 0.5F;
             }
         } else {
-            if (this.state == MachineTypeStates.WORKING) {
+            if (this.state == EMachineTypeStates.WORKING) {
                 if (this.rotationSpeed < 20.0F) {
                     this.rotationSpeed += 2.0F;
                 }

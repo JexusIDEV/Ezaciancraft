@@ -2,6 +2,8 @@ package com.gabid.ezaciancraft.common.blocks.vegetal;
 
 import java.util.Random;
 
+import lombok.Getter;
+import lombok.Setter;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -11,6 +13,8 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectContainer;
 
+@Setter
+@Getter
 public class TileEntityAspectCrop extends TileThaumcraft implements IAspectContainer {
 
     protected Aspect mainAspect;
@@ -122,18 +126,6 @@ public class TileEntityAspectCrop extends TileThaumcraft implements IAspectConta
             this.xCoord,
             this.yCoord,
             this.zCoord);
-    }
-
-    public Aspect getMainAspect() {
-        return this.mainAspect;
-    }
-
-    public int getAspectAmount() {
-        return this.aspectAmount;
-    }
-
-    public int getMaxCapacity() {
-        return this.maxCapacity;
     }
 
     public void onGrow(int meta, int stages, int x, int y, int z, World world, Random rand) {

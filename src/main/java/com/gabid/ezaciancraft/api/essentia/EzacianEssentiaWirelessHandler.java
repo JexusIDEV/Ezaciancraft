@@ -44,6 +44,12 @@ public class EzacianEssentiaWirelessHandler {
     public static int maxEssentiaThreads = wirelessInterfacesMaxWorkThreads;
     private static final HashMap<ConnectionKey, Long> connectionDelay = new HashMap<>();
 
+    /// @param world The world object to read-locate the current dimension and pos.
+    /// @param originX The X position of the block in the world
+    /// @param originY The Y position of the block in the world
+    /// @param originZ The Z position of the block in the world
+    /// @param facing Where facing the search will occur
+    /// @param searchRadius how long and large the search will occur in a box volume on start of the facing
     public static List<ScoredSource> getNearestEssentiaHandler(World world, int originX, int originY, int originZ,
         ForgeDirection facing, int searchRadius) {
         if (facing == ForgeDirection.UNKNOWN) return Collections.emptyList();
@@ -164,6 +170,7 @@ public class EzacianEssentiaWirelessHandler {
         }
     }
 
+    /// @implNote Method for the Wireless Essentia Interfaces
     public static void fillEssentiaWireless(TileEntity originTE, World world, List<ScoredSource> sources,
         ForgeDirection facing, int toInsert) {
         double totalWeight = 0;
@@ -252,6 +259,7 @@ public class EzacianEssentiaWirelessHandler {
         }
     }
 
+    /// @implNote Method for the Essentia Mirrors
     public static void fillEssentiaWireless(TileEntityWirelessEssentiaInterfaceOutput originWEI,
         TileMirrorEssentia mirrorSource, int toInsert) {
         if (mirrorSource != null) {
@@ -463,6 +471,7 @@ public class EzacianEssentiaWirelessHandler {
         }
     }
 
+    /// @implNote Method for the Essentia Mirrors
     public static void drainEssentiaWireless(TileEntityWirelessEssentiaInterfaceInput originWEI,
         TileMirrorEssentia mirrorSource, int toExtract) {
         if (mirrorSource != null) {
@@ -577,6 +586,7 @@ public class EzacianEssentiaWirelessHandler {
         }
     }
 
+    /// @implNote Method which helps to create the essentia trail effect when transporting it wireless
     private static PacketFXEssentiaSource createEssentiaFX(TileEntity source, WorldCoordinates destiny,
         Aspect originCurrentAspect) {
         if (source == null || destiny == null) return null;

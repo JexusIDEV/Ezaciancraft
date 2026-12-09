@@ -8,30 +8,37 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableTE;
+import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomReservoirTE;
 import com.gabid.ezaciancraft.client.event.EzacianCraftKeybinds;
 import com.gabid.ezaciancraft.client.event.GUIClientEvents;
 import com.gabid.ezaciancraft.client.event.RenderEvents;
 import com.gabid.ezaciancraft.client.renderer.items.VoidStaffOfPrimalReconstructorRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.AlchemicalMixerBlockRender;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.EzacianCustomItemJarFilledRenderer;
+import com.gabid.ezaciancraft.client.renderer.items.blocks.EzacianCustomItemReservoirRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.WirelessEssentiaInterfaceBlockRender;
 import com.gabid.ezaciancraft.client.renderer.tiles.AdvancedEssentiaStorageTER;
 import com.gabid.ezaciancraft.client.renderer.tiles.AlchemicalMixerTileEntityRenderer;
 import com.gabid.ezaciancraft.client.renderer.tiles.AspectedCropBlockTileEntityRenderer;
 import com.gabid.ezaciancraft.client.renderer.tiles.ExtendedArcaneWorkbenchTileEntityRenderer;
 import com.gabid.ezaciancraft.client.renderer.tiles.EzacianCustomJarFillableTER;
+import com.gabid.ezaciancraft.client.renderer.tiles.EzacianCustomReservoirTileEntityRenderer;
+import com.gabid.ezaciancraft.client.renderer.tiles.TransparentTubeTileEntityRenderer;
 import com.gabid.ezaciancraft.client.renderer.tiles.WirelessEssentiaInterfaceTileEntityRenderer;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorage;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAlchemicalMixer;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityExtendedArcaneWorkbench;
+import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityTransparentTube;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceInput;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceOutput;
 import com.gabid.ezaciancraft.common.blocks.vegetal.TileEntityAspectCrop;
 import com.gabid.ezaciancraft.common.event.EzacianCraftPlayerEvents;
 import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
 import com.gabid.ezaciancraft.registry.EzacianCraftItems;
+import com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -78,6 +85,10 @@ public class EzacianClientProxy extends EzacianCommonProxy {
         this.registerCustomEntityRenders();
         this.registerBlockRenderer();
         this.registerTileEntitiesRenders();
+        // BlockTube#onBlockHighlight only covers Thaumcraft's own tube, so ours need their own registration
+        // for the wand/resonator tube retrace to work.
+        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.transparentTube);
+        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.upgradedBufferTube);
     }
 
     private void registerCustomItemRenders() {
@@ -105,7 +116,11 @@ public class EzacianClientProxy extends EzacianCommonProxy {
 
     }
 
-    private void registerBlockRenderer() {}
+    private void registerBlockRenderer() {
+        int reservoirRenderId = RenderingRegistry.getNextAvailableRenderId();
+        EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID = reservoirRenderId;
+        RenderingRegistry.registerBlockHandler(new EzacianCustomItemReservoirRenderer(reservoirRenderId));
+    }
 
     private void registerTileEntitiesRenders() {
         ClientRegistry
@@ -123,7 +138,12 @@ public class EzacianClientProxy extends EzacianCommonProxy {
             .bindTileEntitySpecialRenderer(TileEntityAdvancedEssentiaStorage.class, new AdvancedEssentiaStorageTER());
         ClientRegistry
             .bindTileEntitySpecialRenderer(EzacianCustomJarFillableTE.class, new EzacianCustomJarFillableTER());
+        ClientRegistry.bindTileEntitySpecialRenderer(
+            EzacianCustomReservoirTE.class,
+            new EzacianCustomReservoirTileEntityRenderer());
         ClientRegistry
             .bindTileEntitySpecialRenderer(TileEntityAspectCrop.class, new AspectedCropBlockTileEntityRenderer());
+        ClientRegistry
+            .bindTileEntitySpecialRenderer(TileEntityTransparentTube.class, new TransparentTubeTileEntityRenderer());
     }
 }

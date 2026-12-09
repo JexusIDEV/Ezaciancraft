@@ -1,6 +1,7 @@
 package com.gabid.ezaciancraft.api.aspects.wand;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -9,6 +10,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.wands.IWandRodOnUpdate;
 import thaumcraft.common.items.wands.ItemWandCasting;
 
+/// @apiNote An extended and Customizable version of the update component aspect vis for the primal wands of Thaumcraft
 public class CustomWandRodPrimalUpdate implements IWandRodOnUpdate {
 
     public float maxAspectsPercentage;
@@ -34,7 +36,7 @@ public class CustomWandRodPrimalUpdate implements IWandRodOnUpdate {
     public void onUpdate(ItemStack itemstack, EntityPlayer player) {
         if (this.aspect != null) {
             if (player.ticksExisted % this.ticksToUpdateOneAspect == 0
-                && ((ItemWandCasting) itemstack.getItem()).getVis(itemstack, this.aspect)
+                && ((ItemWandCasting) Objects.requireNonNull(itemstack.getItem())).getVis(itemstack, this.aspect)
                     < ((ItemWandCasting) itemstack.getItem()).getMaxVis(itemstack) * this.maxAspectsPercentage) {
                 ((ItemWandCasting) itemstack.getItem()).addVis(itemstack, this.aspect, 1, true);
             }
@@ -42,7 +44,7 @@ public class CustomWandRodPrimalUpdate implements IWandRodOnUpdate {
             ArrayList<Aspect> aspects = new ArrayList<>();
 
             for (Aspect as : this.primals) {
-                if (((ItemWandCasting) itemstack.getItem()).getVis(itemstack, as)
+                if (((ItemWandCasting) Objects.requireNonNull(itemstack.getItem())).getVis(itemstack, as)
                     < ((ItemWandCasting) itemstack.getItem()).getMaxVis(itemstack) * this.maxAspectsPercentage) {
                     aspects.add(as);
                 }

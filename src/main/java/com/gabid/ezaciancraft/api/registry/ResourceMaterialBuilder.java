@@ -17,9 +17,11 @@ import com.gabid.ezaciancraft.api.common.blocks.CustomBlockOre;
 import com.gabid.ezaciancraft.api.common.items.MetalResourceItem;
 
 import cpw.mods.fml.common.registry.GameRegistry;
+import lombok.Getter;
 import thaumcraft.api.ThaumcraftApi;
 
 /// @api A helper for registering various materials with ingot, nugget, block and ore
+@Getter
 public class ResourceMaterialBuilder {
 
     protected final String resourceBaseName;
@@ -134,42 +136,6 @@ public class ResourceMaterialBuilder {
                 tabToRegister));
     }
 
-    public String getResourceBaseName() {
-        return this.resourceBaseName;
-    }
-
-    public Block getResourceOreBlock() {
-        return this.resourceOreBlock;
-    }
-
-    public Block getResourceBlock() {
-        return this.resourceBlock;
-    }
-
-    public Item getResourceMetal() {
-        return this.resourceMetal;
-    }
-
-    public float getExtraHardness() {
-        return this.extraHardness;
-    }
-
-    public float getExtraResistance() {
-        return this.extraResistance;
-    }
-
-    public float getResourceExperience() {
-        return this.resourceExperience;
-    }
-
-    public MapColor getMetalAndOreColor() {
-        return this.metalAndOreColor;
-    }
-
-    public CreativeTabs getTabToRegister() {
-        return this.tabToRegister;
-    }
-
     public static class Builder {
 
         protected final String resourceBaseName;
@@ -205,26 +171,6 @@ public class ResourceMaterialBuilder {
         public Builder createResourceItem(MetalResourceItem newItem) {
             this.resourceMetal = newItem;
             return this;
-        }
-
-        public float getExtraHardness() {
-            return this.extraHardness;
-        }
-
-        public float getExtraResistance() {
-            return this.extraResistance;
-        }
-
-        public float getResourceExperience() {
-            return this.resourceExperience;
-        }
-
-        public MapColor getMetalAndOreColor() {
-            return this.metalAndOreColor;
-        }
-
-        public CreativeTabs getTabToRegister() {
-            return this.tabToRegister;
         }
     }
 }

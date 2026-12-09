@@ -39,7 +39,6 @@ public class ItemAspectSeed extends ItemSeeds implements IEssentiaContainerItem 
         super(EzacianCraftBlocks.aspectCrop, Blocks.farmland);
         this.setUnlocalizedName(UNLOCALE_ASPECT_SEED_BASENAME);
         this.setCreativeTab(EZACIANCRAFT_RESOURCES_TAB);
-        this.setMaxDamage(64);
         this.setMaxDamage(0);
     }
 

@@ -1,6 +1,6 @@
 package com.gabid.ezaciancraft.registry;
 
-import static com.gabid.ezaciancraft.registry.EzacianCraftAspects.REPLICATIO;
+import static com.gabid.ezaciancraft.registry.EzacianCraftAspects.*;
 import static thaumcraft.api.aspects.Aspect.DARKNESS;
 import static thaumcraft.api.aspects.Aspect.EARTH;
 import static thaumcraft.api.aspects.Aspect.ELDRITCH;
@@ -13,7 +13,11 @@ import static thaumcraft.api.aspects.Aspect.PLANT;
 import static thaumcraft.api.aspects.Aspect.TAINT;
 import static thaumcraft.api.aspects.Aspect.VOID;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+
+import com.gabid.ezaciancraft.api.aspects.AspectHelper;
 
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.AspectList;
@@ -22,12 +26,18 @@ import thaumcraft.api.aspects.AspectList;
 public class EzacianCraftAspectTagRegistry {
 
     public static void postInitAddExtraTagObjects() {
-        // primordial pearl with primordium
-        // AspectHelper.addNewAspectTagsToObject(ConfigItems.itemEldritchObject, 3, new AspectList().add(PRIMORDIUM,
-        // 16));
+        // Extra aspects for items Thaumcraft (or other mods) already registered. Must run after their postInit,
+        // which is guaranteed by `required-after:Thaumcraft`.
+        //
+        // Primordial pearl (ConfigItems.itemEldritchObject, meta 3) already has all six primals at 16 each. Adding a
+        // 7th aspect makes Thaumcraft cull one aspect when it displays/scan the item, so only enable this if the
+        // PRIMORDIUM aspect is actually defined and you are aware of that.
+        // AspectHelper.addAspectsToObject(ConfigItems.itemEldritchObject, 3, new AspectList().add(PRIMORDIUM, 16));
     }
 
     public static void initObjectAspects() {
+        // -> My Mod Registries
+
         // void seed ore
         ThaumcraftApi.registerObjectTag(
             new ItemStack(EzacianCraftBlocks.voidSeedOre, 1, 0),
@@ -107,17 +117,26 @@ public class EzacianCraftAspectTagRegistry {
 
         ThaumcraftApi
             .registerObjectTag(new ItemStack(EzacianCraftItems.aspectSeeds, 1, 0), new AspectList().add(PLANT, 1));
-    }
 
-    /*
-     * public static void addNewAspectTagsToObject(Item item, int meta, AspectList aspectList) {
-     * if (ThaumcraftApi.exists(item, meta) && aspectList != null) {
-     * AspectList oldAsp = ThaumcraftApi.objectTags.get(Arrays.asList(item, meta));
-     * ThaumcraftApi.objectTags.remove(Arrays.asList(item, meta));
-     * AspectList newAsp = oldAsp.copy();
-     * newAsp.add(aspectList);
-     * ThaumcraftApi.objectTags.put(Arrays.asList(item, meta), newAsp);
-     * }
-     * }
-     */
+        // <- My Mod Registries
+
+        // -> Vanilla Registries
+
+        AspectHelper.addAspectsToObject(new ItemStack(Items.bowl), new AspectList().add(SPAZIO, 1));
+        AspectHelper.addAspectsToObject(new ItemStack(Items.bucket), new AspectList().add(SPAZIO, 4));
+        AspectHelper.addAspectsToObject(new ItemStack(Items.lava_bucket), new AspectList().add(SPAZIO, 4));
+        AspectHelper.addAspectsToObject(new ItemStack(Items.water_bucket), new AspectList().add(SPAZIO, 4));
+        AspectHelper.addAspectsToObject(new ItemStack(Blocks.chest), new AspectList().add(SPAZIO, 8));
+        AspectHelper.addAspectsToObject(new ItemStack(Blocks.ender_chest), new AspectList().add(SPAZIO, 16));
+        AspectHelper.addAspectsToObject(new ItemStack(Blocks.trapped_chest), new AspectList().add(SPAZIO, 8));
+
+        AspectHelper.addAspectsToObject(new ItemStack(Items.clock), new AspectList().add(TEMPUS, 2));
+        AspectHelper.addAspectsToObject(new ItemStack(Items.repeater), new AspectList().add(TEMPUS, 4));
+
+        // <- Vanilla Registries
+
+        // -> Other Mods Registries
+
+        // <- Other Mods Registries
+    }
 }

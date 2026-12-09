@@ -10,9 +10,11 @@ import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_FORTRESS_ARMOR_HELMET;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_FORTRESS_ARMOR_LEGGINGS;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_JAR;
+import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_RESERVOIR;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_TRAVELLER_BOOTS;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_ALCHEMY_FURNACE;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_JAR;
+import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_RESERVOIR;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_CHESTPLATE;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_HELMET;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_ROBES_ARMOR_LEGGINGS;
@@ -24,6 +26,7 @@ import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_VOID_T
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_VOID_ZEPHYR_SWORD;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_WIRELESS_ESSENTIA_INTERFACE;
 import static com.gabid.ezaciancraft.registry.EzacianCraftAspects.REPLICATIO;
+import static com.gabid.ezaciancraft.registry.EzacianCraftAspects.SPAZIO;
 import static thaumcraft.api.aspects.Aspect.AIR;
 import static thaumcraft.api.aspects.Aspect.ARMOR;
 import static thaumcraft.api.aspects.Aspect.AURA;
@@ -201,7 +204,8 @@ public class EzacianCraftResearches {
                         ResearchUtils.createPageTranslation("CRYSTALYIUM", 1),
                         new ResearchPage((CrucibleRecipe) recipes.get("crudeCrystalyiumCluster")),
                         new ResearchPage(
-                            new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceMetal(), 1, 2)))
+                            new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceMetal(), 1, 2)),
+                        new ResearchPage((CrucibleRecipe) recipes.get("crudeCrystalyiumIngotDupe")))
                     .setConcealed()
                     .setItemTriggers(
                         new ItemStack(EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(), 1, 0))
@@ -551,6 +555,28 @@ public class EzacianCraftResearches {
 
         ResearchCategories.addResearch(
             (new ResearchItem(
+                "SHADOW_VOID_METAL_RESERVOIR",
+                EZACIANCRAFT_CATEGORY_ID,
+                new AspectList().add(WATER, 8)
+                    .add(TAINT, 4)
+                    .add(MAGIC, 4)
+                    .add(SPAZIO, 8)
+                    .add(VOID, 6),
+                shadowVoidMetalColumnPos,
+                shadowVoidMetalRowPos + 4,
+                3,
+                new ItemStack(EzacianCraftBlocks.shadowVoidMetalReservoir, 1, 0)))
+                .setPages(
+                    ResearchUtils.createPageTranslation("SHADOW_VOID_METAL_RESERVOIR", 1),
+                    new ResearchPage((InfusionRecipe) recipes.get(UNLOCALE_SHADOW_VOID_METAL_RESERVOIR)))
+                .setConcealed()
+                .setSecondary()
+                .setParents("SHADOW_VOID_METAL_JAR", "ESSENTIARESERVOIR")
+                .registerResearchItem());
+        ThaumcraftApi.addWarpToResearch("SHADOW_VOID_METAL_RESERVOIR", 2);
+
+        ResearchCategories.addResearch(
+            (new ResearchItem(
                 "ELEMENTAL_VOID_TOOLS",
                 EZACIANCRAFT_CATEGORY_ID,
                 new AspectList().add(TOOL, 1)
@@ -846,5 +872,23 @@ public class EzacianCraftResearches {
                     .setParents("MAGIC_ALLOY", "SHADOW_VOID_METAL_JAR")
                     .setConcealed()
                     .registerResearchItem());
+
+        ResearchCategories.addResearch(
+            (new ResearchItem(
+                "MAGIC_ALLOY_RESERVOIR",
+                EZACIANCRAFT_CATEGORY_ID,
+                new AspectList().add(WATER, 8)
+                    .add(SPAZIO, 16),
+                magicAlloyColumnPos - 5,
+                magicAlloyRowPos - 4,
+                3,
+                new ItemStack(EzacianCraftBlocks.magicAlloyReservoir, 1, 0)))
+                .setPages(
+                    ResearchUtils.createPageTranslation("MAGIC_ALLOY_RESERVOIR", 1),
+                    new ResearchPage((InfusionRecipe) recipes.get(UNLOCALE_MAGIC_ALLOY_RESERVOIR)))
+                .setConcealed()
+                .setSecondary()
+                .setParents("MAGIC_ALLOY_JAR", "SHADOW_VOID_METAL_RESERVOIR")
+                .registerResearchItem());
     }
 }

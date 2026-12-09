@@ -8,6 +8,7 @@ public class EzacianCraftTypeRenders {
     public static int ETHEREAL_ACCELERATOR_RENDER_ID = -1;
     public static int WIRELESS_ESSENTIA_INTERFACES_RENDER_ID = -1;
     public static int ASPECT_CROP_BLOCK_RENDER_ID = -1;
+    public static int CUSTOM_RESERVOIR_RENDER_ID = -1;
 
     // items
 }

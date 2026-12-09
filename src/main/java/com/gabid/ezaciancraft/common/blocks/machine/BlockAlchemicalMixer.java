@@ -52,6 +52,11 @@ public class BlockAlchemicalMixer extends BlockContainer {
     }
 
     @Override
+    public int getRenderBlockPass() {
+        return 1;
+    }
+
+    @Override
     public boolean renderAsNormalBlock() {
         return false;
     }

@@ -18,16 +18,22 @@ import net.minecraft.util.ResourceLocation;
 
 import com.gabid.ezaciancraft.api.common.blocks.BaseGenericLightBlock;
 import com.gabid.ezaciancraft.api.common.blocks.EzacianCustomBlockJar;
+import com.gabid.ezaciancraft.api.common.blocks.EzacianCustomBlockReservoir;
 import com.gabid.ezaciancraft.api.common.items.BasicNamedItemBlockWithMetadata;
 import com.gabid.ezaciancraft.api.common.items.EzacianCustomItemBlockJar;
+import com.gabid.ezaciancraft.api.common.items.EzacianCustomItemReservoir;
 import com.gabid.ezaciancraft.common.blocks.BlockCrystalyiumJar;
 import com.gabid.ezaciancraft.common.blocks.BlockMagicAlloyJar;
+import com.gabid.ezaciancraft.common.blocks.BlockMagicAlloyReservoir;
 import com.gabid.ezaciancraft.common.blocks.BlockShadowVoidMetalJar;
+import com.gabid.ezaciancraft.common.blocks.BlockShadowVoidMetalReservoir;
 import com.gabid.ezaciancraft.common.blocks.BlockStoneDecoratives;
 import com.gabid.ezaciancraft.common.blocks.machine.BlockAdvancedEssentiaStorage;
 import com.gabid.ezaciancraft.common.blocks.machine.BlockAlchemicalMixer;
 import com.gabid.ezaciancraft.common.blocks.machine.BlockExtendedArcaneWorkbench;
 import com.gabid.ezaciancraft.common.blocks.machine.BlockShadowAlchemyFurnace;
+import com.gabid.ezaciancraft.common.blocks.machine.BlockTransparentTube;
+import com.gabid.ezaciancraft.common.blocks.machine.BlockUpgradedBufferTube;
 import com.gabid.ezaciancraft.common.blocks.machine.BlockWirelessEssentiaInterface;
 import com.gabid.ezaciancraft.common.blocks.vegetal.BlockAspectCrop;
 import com.gabid.ezaciancraft.common.items.block.ItemBlockWirelessEssentiaInterface;
@@ -45,6 +51,7 @@ public class EzacianCraftBlocks {
     public static Block wirelessEssentiaInterface;
     public static Block advancedEssentiaStorage;
     public static Block extendedArcaneWorkbench;
+    public static Block transparentTube;
     public static Block upgradedBufferTube;
     public static Block etherealAccelerator;
 
@@ -57,6 +64,9 @@ public class EzacianCraftBlocks {
     public static EzacianCustomBlockJar crystalyiumJar;
     public static EzacianCustomBlockJar shadowVoidMetalJar;
     public static EzacianCustomBlockJar magicAlloyJar;
+
+    public static EzacianCustomBlockReservoir shadowVoidMetalReservoir;
+    public static EzacianCustomBlockReservoir magicAlloyReservoir;
 
     public static void setupBlocksRegistry() {
         // basicBlocks
@@ -96,11 +106,13 @@ public class EzacianCraftBlocks {
         GameRegistry
             .registerBlock(extendedArcaneWorkbench, ItemBlock.class, extendedArcaneWorkbench.getUnlocalizedName());
 
-        /*
-         * upgradedBufferTube = new BlockUpgradedBufferTube();
-         * upgradedBufferTube.setCreativeTab(EZACIANCRAFT_TAB);
-         * GameRegistry.registerBlock(upgradedBufferTube, ItemBlock.class, upgradedBufferTube.getUnlocalizedName());
-         */
+        transparentTube = new BlockTransparentTube();
+        transparentTube.setCreativeTab(EZACIANCRAFT_TAB);
+        GameRegistry.registerBlock(transparentTube, ItemBlock.class, transparentTube.getUnlocalizedName());
+
+        upgradedBufferTube = new BlockUpgradedBufferTube();
+        upgradedBufferTube.setCreativeTab(EZACIANCRAFT_TAB);
+        GameRegistry.registerBlock(upgradedBufferTube, ItemBlock.class, upgradedBufferTube.getUnlocalizedName());
 
         crystalyiumJar = new BlockCrystalyiumJar();
         GameRegistry
@@ -112,6 +124,18 @@ public class EzacianCraftBlocks {
             shadowVoidMetalJar.getUnlocalizedName());
         magicAlloyJar = new BlockMagicAlloyJar();
         GameRegistry.registerBlock(magicAlloyJar, EzacianCustomItemBlockJar.class, magicAlloyJar.getUnlocalizedName());
+
+        shadowVoidMetalReservoir = new BlockShadowVoidMetalReservoir();
+        GameRegistry.registerBlock(
+            shadowVoidMetalReservoir,
+            EzacianCustomItemReservoir.class,
+            shadowVoidMetalReservoir.getUnlocalizedName());
+
+        magicAlloyReservoir = new BlockMagicAlloyReservoir();
+        GameRegistry.registerBlock(
+            magicAlloyReservoir,
+            EzacianCustomItemReservoir.class,
+            magicAlloyReservoir.getUnlocalizedName());
 
         // extra void resources
         voidSeedOre = new BlockOre();

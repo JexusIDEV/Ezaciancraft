@@ -1,6 +1,6 @@
 package com.gabid.ezaciancraft.api;
 
-public enum MachineTypeStates {
+public enum EMachineTypeStates {
     IDLE(),
     WORKING(),
     PAUSED(),

@@ -1,12 +1,7 @@
 package com.gabid.ezaciancraft.registry;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ADVANCED_PRIMAL_STAFF_WAND_ROD;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_CRYSTALYIUM_JAR;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_JAR;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL;
-import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_JAR;
+import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.*;
 import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import net.minecraft.item.EnumRarity;
@@ -18,6 +13,7 @@ import com.gabid.ezaciancraft.api.aspects.wand.CustomWandRodPrimalUpdate;
 import com.gabid.ezaciancraft.api.common.items.CustomItemWandCap;
 import com.gabid.ezaciancraft.api.common.items.CustomItemWandRodStaff;
 import com.gabid.ezaciancraft.api.common.items.EzacianCustomItemJarFilled;
+import com.gabid.ezaciancraft.api.common.items.EzacianCustomItemReservoir;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftMiscRegistry;
 import com.gabid.ezaciancraft.common.items.ItemEzacianPlates;
 import com.gabid.ezaciancraft.common.items.armor.ItemMagicAlloyFortressArmor;
@@ -48,6 +44,9 @@ public class EzacianCraftItems {
     public static EzacianCustomItemJarFilled itemFilledJarCrystalyium;
     public static EzacianCustomItemJarFilled itemFilledJarShadowVoidMetal;
     public static EzacianCustomItemJarFilled itemFilledJarMagicAlloy;
+
+    public static EzacianCustomItemReservoir itemReservoirShadowVoidMetal;
+    public static EzacianCustomItemReservoir itemReservoirMagicAlloy;
 
     // *tools
     public static Item voidZephyrSword;
@@ -97,6 +96,9 @@ public class EzacianCraftItems {
         GameRegistry.registerItem(itemFilledJarShadowVoidMetal, UNLOCALE_SHADOW_VOID_METAL_JAR, MODID);
         itemFilledJarMagicAlloy = new EzacianCustomItemJarFilled(EzacianCraftBlocks.magicAlloyJar);
         GameRegistry.registerItem(itemFilledJarMagicAlloy, UNLOCALE_MAGIC_ALLOY_JAR, MODID);
+
+        itemReservoirShadowVoidMetal = new EzacianCustomItemReservoir(EzacianCraftBlocks.shadowVoidMetalReservoir);
+        itemReservoirMagicAlloy = new EzacianCustomItemReservoir(EzacianCraftBlocks.magicAlloyReservoir);
 
         // tools
         voidZephyrSword = new VoidZephyrSwordItem();

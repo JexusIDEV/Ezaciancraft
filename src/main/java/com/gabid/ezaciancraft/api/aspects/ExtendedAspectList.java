@@ -10,7 +10,7 @@ import net.minecraft.nbt.NBTTagList;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 
-/// @api An API Layer used for creating lists of lists as a AspectList of a single type of aspect each one;
+/// @apiNote An API Layer used for creating lists of lists as a AspectList of a single type of aspect each one;
 /// also used get near "infinite" amount of essentia-aspect without troubles with byte overflow in one aspectlist for
 /// other aspects
 public class ExtendedAspectList {
