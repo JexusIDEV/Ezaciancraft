@@ -9,7 +9,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialLiquid;
-import net.minecraft.client.Minecraft;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
@@ -19,7 +18,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemTool;
-import net.minecraft.network.play.client.C07PacketPlayerDigging;
 import net.minecraft.network.play.server.S23PacketBlockChange;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
@@ -32,6 +30,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
+import com.gabid.ezaciancraft.CoreMod;
 import com.gabid.ezaciancraft.api.lib.world.BlockFinder;
 import com.gabid.ezaciancraft.api.lib.world.math.Coord4D;
 import com.gabid.ezaciancraft.api.oredict.OreDictUtils;
@@ -201,10 +200,7 @@ public class EzacianToolHelper {
                 block.onBlockDestroyedByPlayer(world, x, y, z, meta);
             }
 
-            Minecraft.getMinecraft()
-                .getNetHandler()
-                .addToSendQueue(
-                    new C07PacketPlayerDigging(2, x, y, z, Minecraft.getMinecraft().objectMouseOver.sideHit));
+            CoreMod.proxy.sendBlockDiggingPacket(x, y, z);
         }
     }
 

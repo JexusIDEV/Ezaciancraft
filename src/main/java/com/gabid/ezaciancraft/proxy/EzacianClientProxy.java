@@ -1,9 +1,10 @@
 package com.gabid.ezaciancraft.proxy;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.network.play.client.C07PacketPlayerDigging;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -15,6 +16,7 @@ import com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders;
 import com.gabid.ezaciancraft.client.event.EzacianCraftKeybinds;
 import com.gabid.ezaciancraft.client.event.GUIClientEvents;
 import com.gabid.ezaciancraft.client.event.RenderEvents;
+import com.gabid.ezaciancraft.client.gui.ScreenTubePressureValve;
 import com.gabid.ezaciancraft.client.renderer.blocks.BlockTransparentTubeRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.VoidStaffOfPrimalReconstructorRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.AlchemicalMixerBlockRender;
@@ -75,18 +77,17 @@ public class EzacianClientProxy extends EzacianCommonProxy {
     }
 
     @Override
-    public Minecraft getMinecraft() {
-        return Minecraft.getMinecraft();
+    public void openTubePressureValveGui(TileEntityTubePressureValve valve) {
+        Minecraft.getMinecraft()
+            .displayGuiScreen(new ScreenTubePressureValve(valve));
     }
 
     @Override
-    public WorldClient getClientLevel() {
-        return Minecraft.getMinecraft().theWorld;
-    }
-
-    @Override
-    public boolean isPlayerOnCreativeMode() {
-        return Minecraft.getMinecraft().thePlayer.capabilities.isCreativeMode;
+    public void sendBlockDiggingPacket(int x, int y, int z) {
+        Minecraft mc = Minecraft.getMinecraft();
+        MovingObjectPosition hit = mc.objectMouseOver;
+        mc.getNetHandler()
+            .addToSendQueue(new C07PacketPlayerDigging(2, x, y, z, hit == null ? 0 : hit.sideHit));
     }
 
     public void registerDisplayClientStuff() {

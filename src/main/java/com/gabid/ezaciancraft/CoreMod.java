@@ -16,7 +16,6 @@ import com.gabid.ezaciancraft.api.registry.EzacianCraftRegistryIMC;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftResearches;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftResources;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftTileEntities;
-import com.gabid.ezaciancraft.client.event.RenderEvents;
 import com.gabid.ezaciancraft.common.event.EzacianCraftPlayerEvents;
 import com.gabid.ezaciancraft.common.event.EzacianCraftWandMultiblockEvent;
 import com.gabid.ezaciancraft.common.world.EzacianCraftWorldGen;
@@ -60,7 +59,6 @@ public class CoreMod {
     public static EzacianCommonProxy proxy;
     public static EzacianCraftWandMultiblockEvent thaumcraftMultiblockEvent;
     public static EzacianCraftPlayerEvents playerEvents;
-    public static RenderEvents renderEvents;
 
     // https://github.com/mekanism/Mekanism/blob/1.7.10/src/main/java/mekanism/common/util/MekanismUtils.java#L1496
     public static String getModIdFromItemStack(ItemStack stack) {
@@ -94,7 +92,6 @@ public class CoreMod {
 
         thaumcraftMultiblockEvent = new EzacianCraftWandMultiblockEvent();
         playerEvents = new EzacianCraftPlayerEvents();
-        renderEvents = new RenderEvents();
 
         NetworkRegistry.INSTANCE.registerGuiHandler(instance, new EzacianCraftGUIContainerEvent());
 

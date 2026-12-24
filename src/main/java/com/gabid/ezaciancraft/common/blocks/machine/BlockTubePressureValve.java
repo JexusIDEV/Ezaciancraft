@@ -9,7 +9,6 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockPistonBase;
 import net.minecraft.block.material.Material;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
@@ -28,7 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.client.event.DrawBlockHighlightEvent;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.client.gui.ScreenTubePressureValve;
+import com.gabid.ezaciancraft.CoreMod;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityTubePressureValve;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -364,8 +363,7 @@ public class BlockTubePressureValve extends BlockContainer {
                     }
                 } else {
                     if (!this.isHandleHit(valve, side, subX, subY, subZ)) {
-                        Minecraft.getMinecraft()
-                            .displayGuiScreen(new ScreenTubePressureValve(valve));
+                        CoreMod.proxy.openTubePressureValveGui(valve);
                     }
                     return true;
                 }

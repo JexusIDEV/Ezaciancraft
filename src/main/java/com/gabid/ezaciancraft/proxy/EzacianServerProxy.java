@@ -1,8 +1,8 @@
 package com.gabid.ezaciancraft.proxy;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.entity.player.EntityPlayer;
+
+import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityTubePressureValve;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -25,22 +25,11 @@ public class EzacianServerProxy extends EzacianCommonProxy {
     }
 
     @Override
-    public Minecraft getMinecraft() {
-        return null;
-    }
+    public void registerDisplayClientStuff() {}
 
     @Override
-    public WorldClient getClientLevel() {
-        return null;
-    }
+    public void openTubePressureValveGui(TileEntityTubePressureValve valve) {}
 
     @Override
-    public boolean isPlayerOnCreativeMode() {
-        return false;
-    }
-
-    @Override
-    public void registerDisplayClientStuff() {
-
-    }
+    public void sendBlockDiggingPacket(int x, int y, int z) {}
 }
