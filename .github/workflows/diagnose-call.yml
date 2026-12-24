@@ -26,3 +26,5 @@ jobs:
             echo "CurseForge API status: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions)"
             echo "Modrinth API status: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "::notice::IN CALLED WORKFLOW: MODRINTH=${#MODRINTH_TOKEN} (${{ secrets.MODRINTH_TOKEN != '' }}), CURSEFORGE=${#CURSEFORGE_TOKEN} (${{ secrets.CURSEFORGE_TOKEN != '' }})"
+          echo "::notice::IN CALLED WORKFLOW API STATUS: CurseForge=$(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions), Modrinth=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"
