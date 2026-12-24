@@ -5,9 +5,3 @@ repositories.all { repo ->
         repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
     }
 }
-
-// Diagnostic only: print token lengths (never values) so CI publish steps show what Gradle received.
-def mrLen = System.getenv('MODRINTH_TOKEN')?.length() ?: -1
-def cfLen = System.getenv('CURSEFORGE_TOKEN')?.length() ?: -1
-println "PUBLISH_TOKEN_DIAG: MODRINTH_TOKEN length=${mrLen}, CURSEFORGE_TOKEN length=${cfLen}"
-println "::notice::PUBLISH_TOKEN_DIAG tasks=${gradle.startParameter.taskNames} MODRINTH=${mrLen} CURSEFORGE=${cfLen}"
