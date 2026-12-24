@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   diagnose-secrets:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -20,13 +19,15 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
-          echo "MODRINTH_TOKEN present: ${{ secrets.MODRINTH_TOKEN != '' }} (length ${#MODRINTH_TOKEN})"
-          echo "CURSEFORGE_TOKEN present: ${{ secrets.CURSEFORGE_TOKEN != '' }} (length ${#CURSEFORGE_TOKEN})"
-          echo "CurseForge API status: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions)"
-          echo "Modrinth API status: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"
+          {
+            echo "IN CALLER WORKFLOW (event: ${{ github.event_name }}, ref: ${{ github.ref_name }}):"
+            echo "MODRINTH_TOKEN present: ${{ secrets.MODRINTH_TOKEN != '' }} (length ${#MODRINTH_TOKEN})"
+            echo "CURSEFORGE_TOKEN present: ${{ secrets.CURSEFORGE_TOKEN != '' }} (length ${#CURSEFORGE_TOKEN})"
+            echo "CurseForge API status: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions)"
+            echo "Modrinth API status: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   diagnose-inherit:
-    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/diagnose-call.yml
     secrets: inherit
 
