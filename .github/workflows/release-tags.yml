@@ -36,4 +36,8 @@ jobs:
   release-tags:
     if: github.event_name != 'workflow_dispatch'
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
-    secrets: inherit
+    # secrets: inherit only works for reusable workflows in the same org/enterprise;
+    # GTNH's workflow lives in GTNewHorizons, so pass secrets by name explicitly.
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
