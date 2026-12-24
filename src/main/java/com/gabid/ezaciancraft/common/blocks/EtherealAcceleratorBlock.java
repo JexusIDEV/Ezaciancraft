@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.common.blocks;
 
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ETHEREAL_ACCELERATOR;
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.ETHEREAL_ACCELERATOR_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.ETHEREAL_ACCELERATOR_RENDER_ID;
 
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;

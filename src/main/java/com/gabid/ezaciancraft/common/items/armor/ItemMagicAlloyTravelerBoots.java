@@ -3,7 +3,7 @@ package com.gabid.ezaciancraft.common.items.armor;
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_MAGIC_ALLOY_TRAVELLER_BOOTS;
 import static com.gabid.ezaciancraft.api.EzacianToolMaterials.armorMagicAlloyMaterial;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import java.util.List;
 

@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.common.blocks;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_SHADOW_VOID_METAL_RESERVOIR;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import com.gabid.ezaciancraft.api.common.blocks.EzacianCustomBlockReservoir;
 

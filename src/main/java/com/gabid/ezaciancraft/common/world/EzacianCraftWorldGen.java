@@ -8,8 +8,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
-import com.gabid.ezaciancraft.registry.EzacianCraftResources;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftResources;
 
 import cpw.mods.fml.common.IWorldGenerator;
 import thaumcraft.common.lib.world.ThaumcraftWorldGenerator;

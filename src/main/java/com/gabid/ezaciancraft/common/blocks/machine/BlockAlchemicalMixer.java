@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.common.blocks.machine;
 
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ALCHEMICAL_MIXER;
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.ALCHEMICAL_MIXER_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.ALCHEMICAL_MIXER_RENDER_ID;
 import static thaumcraft.common.Thaumcraft.MODID;
 
 import net.minecraft.block.Block;

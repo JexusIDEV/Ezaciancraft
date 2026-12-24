@@ -238,11 +238,6 @@ public class EzacianCustomBlockJar extends BlockJar {
     }
 
     @Override
-    public boolean hasComparatorInputOverride() {
-        return true;
-    }
-
-    @Override
     public int getComparatorInputOverride(World world, int x, int y, int z, int rs) {
         TileEntity tile = world.getTileEntity(x, y, z);
         float r;

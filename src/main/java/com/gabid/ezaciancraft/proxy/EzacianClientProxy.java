@@ -9,13 +9,18 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableTE;
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomReservoirTE;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftItems;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders;
 import com.gabid.ezaciancraft.client.event.EzacianCraftKeybinds;
 import com.gabid.ezaciancraft.client.event.GUIClientEvents;
 import com.gabid.ezaciancraft.client.event.RenderEvents;
+import com.gabid.ezaciancraft.client.renderer.blocks.BlockTransparentTubeRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.VoidStaffOfPrimalReconstructorRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.AlchemicalMixerBlockRender;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.EzacianCustomItemJarFilledRenderer;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.EzacianCustomItemReservoirRenderer;
+import com.gabid.ezaciancraft.client.renderer.items.blocks.TubePressureValveItemBlockRender;
 import com.gabid.ezaciancraft.client.renderer.items.blocks.WirelessEssentiaInterfaceBlockRender;
 import com.gabid.ezaciancraft.client.renderer.tiles.AdvancedEssentiaStorageTER;
 import com.gabid.ezaciancraft.client.renderer.tiles.AlchemicalMixerTileEntityRenderer;
@@ -24,18 +29,17 @@ import com.gabid.ezaciancraft.client.renderer.tiles.ExtendedArcaneWorkbenchTileE
 import com.gabid.ezaciancraft.client.renderer.tiles.EzacianCustomJarFillableTER;
 import com.gabid.ezaciancraft.client.renderer.tiles.EzacianCustomReservoirTileEntityRenderer;
 import com.gabid.ezaciancraft.client.renderer.tiles.TransparentTubeTileEntityRenderer;
+import com.gabid.ezaciancraft.client.renderer.tiles.TubePressureValveTER;
 import com.gabid.ezaciancraft.client.renderer.tiles.WirelessEssentiaInterfaceTileEntityRenderer;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorage;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAlchemicalMixer;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityExtendedArcaneWorkbench;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityTransparentTube;
+import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityTubePressureValve;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceInput;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceOutput;
 import com.gabid.ezaciancraft.common.blocks.vegetal.TileEntityAspectCrop;
 import com.gabid.ezaciancraft.common.event.EzacianCraftPlayerEvents;
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
-import com.gabid.ezaciancraft.registry.EzacianCraftItems;
-import com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -80,15 +84,17 @@ public class EzacianClientProxy extends EzacianCommonProxy {
         return Minecraft.getMinecraft().theWorld;
     }
 
+    @Override
+    public boolean isPlayerOnCreativeMode() {
+        return Minecraft.getMinecraft().thePlayer.capabilities.isCreativeMode;
+    }
+
     public void registerDisplayClientStuff() {
         this.registerCustomItemRenders();
         this.registerCustomEntityRenders();
         this.registerBlockRenderer();
         this.registerTileEntitiesRenders();
-        // BlockTube#onBlockHighlight only covers Thaumcraft's own tube, so ours need their own registration
-        // for the wand/resonator tube retrace to work.
-        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.transparentTube);
-        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.upgradedBufferTube);
+        this.registerEventRenders();
     }
 
     private void registerCustomItemRenders() {
@@ -110,6 +116,10 @@ public class EzacianClientProxy extends EzacianCommonProxy {
         MinecraftForgeClient.registerItemRenderer(
             EzacianCraftItems.voidStaffOfPrimalReconstructor,
             new VoidStaffOfPrimalReconstructorRenderer());
+
+        MinecraftForgeClient.registerItemRenderer(
+            Item.getItemFromBlock(EzacianCraftBlocks.tubePressureValve),
+            new TubePressureValveItemBlockRender());
     }
 
     private void registerCustomEntityRenders() {
@@ -117,9 +127,13 @@ public class EzacianClientProxy extends EzacianCommonProxy {
     }
 
     private void registerBlockRenderer() {
-        int reservoirRenderId = RenderingRegistry.getNextAvailableRenderId();
-        EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID = reservoirRenderId;
-        RenderingRegistry.registerBlockHandler(new EzacianCustomItemReservoirRenderer(reservoirRenderId));
+        int customReservoirRenderId = RenderingRegistry.getNextAvailableRenderId();
+        EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID = customReservoirRenderId;
+        RenderingRegistry.registerBlockHandler(new EzacianCustomItemReservoirRenderer(customReservoirRenderId));
+
+        int transparentTubeRenderId = RenderingRegistry.getNextAvailableRenderId();
+        EzacianCraftTypeRenders.TRANSPARENT_TUBE_RENDER_ID = transparentTubeRenderId;
+        RenderingRegistry.registerBlockHandler(new BlockTransparentTubeRenderer(transparentTubeRenderId));
     }
 
     private void registerTileEntitiesRenders() {
@@ -145,5 +159,12 @@ public class EzacianClientProxy extends EzacianCommonProxy {
             .bindTileEntitySpecialRenderer(TileEntityAspectCrop.class, new AspectedCropBlockTileEntityRenderer());
         ClientRegistry
             .bindTileEntitySpecialRenderer(TileEntityTransparentTube.class, new TransparentTubeTileEntityRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityTubePressureValve.class, new TubePressureValveTER());
+    }
+
+    private void registerEventRenders() {
+        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.transparentTube);
+        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.upgradedBufferTube);
+        MinecraftForge.EVENT_BUS.register(EzacianCraftBlocks.tubePressureValve);
     }
 }

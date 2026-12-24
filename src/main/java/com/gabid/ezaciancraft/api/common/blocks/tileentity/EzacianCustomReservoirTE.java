@@ -10,7 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.lib.math.EzacianMathHelper;
+import com.gabid.ezaciancraft.api.lib.math.EzacianMathHelper;
 
 import lombok.Getter;
 import lombok.Setter;

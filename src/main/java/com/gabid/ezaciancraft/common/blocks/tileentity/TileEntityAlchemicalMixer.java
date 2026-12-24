@@ -1,9 +1,12 @@
 package com.gabid.ezaciancraft.common.blocks.tileentity;
 
-import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.*;
+import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.FIRST_ASPECT_IN;
+import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.OUTPUT_ASPECT;
+import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.SECOND_ASPECT_IN;
+import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.TE_META_FACING;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.mixerBaseProcessingTimeSpeed;
 
-import java.awt.*;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -71,7 +74,8 @@ public class TileEntityAlchemicalMixer extends TileThaumcraft implements IEssent
         this.aspectInput2 = Aspect.getAspect(nbttagcompound.getString(SECOND_ASPECT_IN));
         this.aspectOutput = Aspect.getAspect(nbttagcompound.getString(OUTPUT_ASPECT));
         this.metaFacing = nbttagcompound.getInteger(TE_META_FACING);
-        this.facing = ForgeDirection.getOrientation(this.metaFacing);
+        this.facing = ForgeDirection.getOrientation(this.metaFacing)
+            .getOpposite();
         this.state = EMachineTypeStates.values()[(nbttagcompound.getInteger("State"))];
 
         super.readCustomNBT(nbttagcompound);

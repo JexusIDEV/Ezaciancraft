@@ -22,6 +22,7 @@ import thaumcraft.api.aspects.Aspect;
 import thaumcraft.common.blocks.BlockJar;
 import thaumcraft.common.config.ConfigBlocks;
 import thaumcraft.common.tiles.TileBellows;
+import thaumcraft.common.tiles.TileTube;
 
 @SideOnly(Side.CLIENT)
 public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer {
@@ -31,11 +32,10 @@ public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer
 
     @Override
     public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
-        if (!(tile instanceof TileEntityTransparentTube)) {
+        if (!(tile instanceof TileEntityTransparentTube tube)) {
             return;
         }
 
-        TileEntityTransparentTube tube = (TileEntityTransparentTube) tile;
         World world = tube.getWorldObj();
         Block block = tube.getBlockType();
         if (world == null || block == null || this.field_147501_a.field_147553_e == null) {
@@ -52,6 +52,20 @@ public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer
         RenderBlocks renderer = new RenderBlocks();
         Tessellator tessellator = Tessellator.instance;
 
+        TileEntity[] flowingNeighbours = new TileEntity[6];
+        int centreSkipMask = 0;
+        for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+            if (!tube.hasFlowFrom(dir)) {
+                continue;
+            }
+            TileEntity neighbour = this.getConnectedNeighbour(world, tube, dir);
+            if (neighbour == null) {
+                continue;
+            }
+            flowingNeighbours[dir.ordinal()] = neighbour;
+            centreSkipMask |= bit(dir);
+        }
+
         GL11.glPushMatrix();
         GL11.glTranslated(x, y, z);
         GL11.glDisable(GL11.GL_LIGHTING);
@@ -66,10 +80,11 @@ public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer
         tessellator.setColorOpaque_I(aspect.getColor());
         tessellator.setBrightness(brightness);
 
-        this.renderLiquidBox(renderer, block, icon, MIN, MIN, MIN, MAX, MAX, MAX);
+        this.renderLiquidBox(renderer, block, icon, MIN, MIN, MIN, MAX, MAX, MAX, centreSkipMask);
 
         for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-            if (!this.isConnected(world, tube, dir)) {
+            TileEntity neighbour = flowingNeighbours[dir.ordinal()];
+            if (neighbour == null) {
                 continue;
             }
 
@@ -82,19 +97,30 @@ public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer
 
             if (dir == ForgeDirection.DOWN) {
                 minY = 0.0F;
+                maxY = MIN;
             } else if (dir == ForgeDirection.UP) {
+                minY = MAX;
                 maxY = 1.0F;
             } else if (dir == ForgeDirection.NORTH) {
                 minZ = 0.0F;
+                maxZ = MIN;
             } else if (dir == ForgeDirection.SOUTH) {
+                minZ = MAX;
                 maxZ = 1.0F;
             } else if (dir == ForgeDirection.WEST) {
                 minX = 0.0F;
+                maxX = MIN;
             } else if (dir == ForgeDirection.EAST) {
+                minX = MAX;
                 maxX = 1.0F;
             }
 
-            this.renderLiquidBox(renderer, block, icon, minX, minY, minZ, maxX, maxY, maxZ);
+            int skipMask = bit(dir.getOpposite());
+            if (neighbour instanceof TileTube) {
+                skipMask |= bit(dir);
+            }
+
+            this.renderLiquidBox(renderer, block, icon, minX, minY, minZ, maxX, maxY, maxZ, skipMask);
         }
 
         tessellator.draw();
@@ -107,26 +133,43 @@ public class TransparentTubeTileEntityRenderer extends TileEntitySpecialRenderer
     }
 
     private void renderLiquidBox(RenderBlocks renderer, Block block, IIcon icon, float minX, float minY, float minZ,
-        float maxX, float maxY, float maxZ) {
+        float maxX, float maxY, float maxZ, int skipMask) {
         renderer.setRenderBounds(minX, minY, minZ, maxX, maxY, maxZ);
-        renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, icon);
-        renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, icon);
-        renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, icon);
-        renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, icon);
-        renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, icon);
-        renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, icon);
+        if ((skipMask & bit(ForgeDirection.DOWN)) == 0) {
+            renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, icon);
+        }
+        if ((skipMask & bit(ForgeDirection.UP)) == 0) {
+            renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, icon);
+        }
+        if ((skipMask & bit(ForgeDirection.NORTH)) == 0) {
+            renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, icon);
+        }
+        if ((skipMask & bit(ForgeDirection.SOUTH)) == 0) {
+            renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, icon);
+        }
+        if ((skipMask & bit(ForgeDirection.WEST)) == 0) {
+            renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, icon);
+        }
+        if ((skipMask & bit(ForgeDirection.EAST)) == 0) {
+            renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, icon);
+        }
     }
 
-    private boolean isConnected(IBlockAccess world, TileEntityTransparentTube tube, ForgeDirection dir) {
+    private TileEntity getConnectedNeighbour(IBlockAccess world, TileEntityTransparentTube tube, ForgeDirection dir) {
         if (!tube.isConnectable(dir)) {
-            return false;
+            return null;
         }
 
-        TileEntity neighbor = ThaumcraftApiHelper.getConnectableTile(world, tube.xCoord, tube.yCoord, tube.zCoord, dir);
-        if (neighbor == null) {
-            return false;
+        TileEntity neighbour = ThaumcraftApiHelper
+            .getConnectableTile(world, tube.xCoord, tube.yCoord, tube.zCoord, dir);
+        if (neighbour == null || neighbour instanceof TileBellows) {
+            return null;
         }
 
-        return !(neighbor instanceof TileBellows);
+        return neighbour;
+    }
+
+    private static int bit(ForgeDirection dir) {
+        return 1 << dir.ordinal();
     }
 }

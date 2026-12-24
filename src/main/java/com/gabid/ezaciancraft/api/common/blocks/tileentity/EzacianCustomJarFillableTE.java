@@ -2,17 +2,23 @@ package com.gabid.ezaciancraft.api.common.blocks.tileentity;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.lib.math.EzacianMathHelper;
+import com.gabid.ezaciancraft.api.lib.math.EzacianMathHelper;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import lombok.Getter;
 import thaumcraft.api.ThaumcraftApiHelper;
+import thaumcraft.api.TileThaumcraft;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectSource;
 import thaumcraft.api.aspects.IEssentiaTransport;
 
-public class EzacianCustomJarFillableTE extends EzacianCustomJarBaseTE implements IAspectSource, IEssentiaTransport {
+public class EzacianCustomJarFillableTE extends TileThaumcraft implements IAspectSource, IEssentiaTransport {
 
     public Aspect aspect;
     public Aspect aspectFilter;
@@ -21,12 +27,26 @@ public class EzacianCustomJarFillableTE extends EzacianCustomJarBaseTE implement
     public int facing;
     private int count = 0;
 
+    @Getter
+    ResourceLocation texture = new ResourceLocation("thaumcraft", "textures/models/jar.png");
+
     public EzacianCustomJarFillableTE() {
         this.aspect = null;
         this.aspectFilter = null;
         this.amount = 0;
         this.maxAmount = 8;
         this.facing = 2;
+    }
+
+    @SideOnly(Side.CLIENT)
+    public AxisAlignedBB getRenderBoundingBox() {
+        return AxisAlignedBB.getBoundingBox(
+            this.xCoord,
+            this.yCoord,
+            this.zCoord,
+            (this.xCoord + 1),
+            (this.yCoord + 1),
+            this.zCoord + 1);
     }
 
     @Override

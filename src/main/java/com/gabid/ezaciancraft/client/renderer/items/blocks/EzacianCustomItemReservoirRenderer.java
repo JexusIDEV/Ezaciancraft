@@ -13,20 +13,21 @@ import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomReservoi
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import lombok.Getter;
 import thaumcraft.client.renderers.block.BlockRenderer;
+import thaumcraft.common.blocks.BlockEssentiaReservoir;
 
 @Getter
 public class EzacianCustomItemReservoirRenderer extends BlockRenderer implements ISimpleBlockRenderingHandler {
 
-    private final int renderId;
+    private final int id;
 
-    public EzacianCustomItemReservoirRenderer(int renderId) {
-        this.renderId = renderId;
+    public EzacianCustomItemReservoirRenderer(int _id) {
+        this.id = _id;
     }
 
     public void renderInventoryBlock(Block block, int metadata, int modelID, RenderBlocks renderer) {
         block.setBlockBounds(W2, W2, W2, W14, W14, W14);
         renderer.setRenderBoundsFromBlock(block);
-        drawFaces(renderer, block, ((EzacianCustomBlockReservoir) block).getGlassIcon(), true);
+        drawFaces(renderer, block, ((BlockEssentiaReservoir) block).icon, true);
         GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
         EzacianCustomReservoirTE tile = new EzacianCustomReservoirTE();
         tile.setReservoirTexture(((EzacianCustomBlockReservoir) block).getReservoirTexture());
@@ -47,6 +48,11 @@ public class EzacianCustomItemReservoirRenderer extends BlockRenderer implements
 
     public boolean shouldRender3DInInventory(int modelId) {
         return true;
+    }
+
+    @Override
+    public int getRenderId() {
+        return this.id;
     }
 
 }

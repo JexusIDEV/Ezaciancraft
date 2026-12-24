@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.common.blocks.machine;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_EXTENDED_ARCANE_WORKBENCH;
-import static com.gabid.ezaciancraft.lib.world.ContainerInventoryHelperUtils.dropInventoryItemsWithExclusion;
+import static com.gabid.ezaciancraft.api.lib.world.ContainerInventoryHelperUtils.dropInventoryItemsWithExclusion;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,9 +22,9 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.gabid.ezaciancraft.CoreMod;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftGUIContainerEvent;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityExtendedArcaneWorkbench;
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
-import com.gabid.ezaciancraft.registry.EzacianCraftGUIContainerEvent;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

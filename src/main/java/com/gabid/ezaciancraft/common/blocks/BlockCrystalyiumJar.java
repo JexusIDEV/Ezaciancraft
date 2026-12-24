@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.common.blocks;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_CRYSTALYIUM_JAR;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import java.util.ArrayList;
 
@@ -11,7 +11,7 @@ import net.minecraft.item.ItemStack;
 
 import com.gabid.ezaciancraft.api.common.blocks.EzacianCustomBlockJar;
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableTE;
-import com.gabid.ezaciancraft.registry.EzacianCraftItems;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftItems;
 
 public class BlockCrystalyiumJar extends EzacianCustomBlockJar {
 

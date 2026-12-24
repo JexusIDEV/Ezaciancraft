@@ -4,12 +4,13 @@ import java.io.File;
 
 import net.minecraftforge.common.config.Configuration;
 
-import com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders;
 
 public class EzacianCraftConfiguration {
 
     public static Configuration config;
 
+    public static final String CAT_ASPECTS = "Aspects";
     public static final String CAT_MACHINES = "Machines";
     public static final String CAT_ESSENTIA = "Essentia";
     public static final String CAT_WORLDGEN = "World Generation";
@@ -17,6 +18,19 @@ public class EzacianCraftConfiguration {
     public static final String CAT_GENERAL = "General";
 
     public static int CONFIG_VERSION = 1;
+
+    // Aspects Registry
+    public static boolean allowAspectTempus = true;
+    public static boolean allowAspectSpazio = true;
+    public static boolean allowAspectReplicatio = true;
+    public static boolean allowAspectMagicus = true;
+    public static boolean allowAspectAqueus = true;
+    public static boolean allowAspectAerum = true;
+    public static boolean allowAspectTerrum = true;
+    public static boolean allowAspectIgnus = true;
+    public static boolean allowAspectPerdotos = true;
+    public static boolean allowAspectOrdos = true;
+    public static boolean allowAspectPrimordium = true;
 
     // Default Configs and Values
     // Essentia
@@ -38,6 +52,9 @@ public class EzacianCraftConfiguration {
     public static int wirelessInputInterfaceWorkRadius = 16;
     public static int wirelessOutputInterfaceWorkRadius = 16;
 
+    // *Tube Pressure Valve
+    public static int tubePressureValveMaxPumping = 256;
+
     // *Extended Workbench
     public static int extraDiscountWorkbenchValue = 5;
 
@@ -48,29 +65,93 @@ public class EzacianCraftConfiguration {
         }
     }
 
-    /*
-     * private static void handleConfigMigration() {
-     * int version = config.get(CAT_GENERAL, "configVersion", CONFIG_VERSION).getInt();
-     * if (version < 2) {
-     * if (config.hasCategory("Old Machines")) {
-     * config.removeCategory(config.getCategory("Old Machines"));
-     * }
-     * if (config.hasKey(CAT_MACHINES, config.has)) {
-     * config.getCategory(CAT_MACHINES).remove("oldPropertyName");
-     * }
-     * }
-     * // Actualizar versión
-     * config.get(CAT_GENERAL, "configVersion", 2).set(2);
-     * }
-     */
-
     public static void loadConfigurations() {
         config.load();
-        // handleConfigMigration();
         syncConfigurations();
     }
 
     public static void syncConfigurations() {
+        // Aspects
+        allowAspectTempus = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectTempus",
+                true,
+                "Allows the registry of Tempus Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectSpazio = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectSpazio",
+                true,
+                "Allows the registry of Spazio Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectReplicatio = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectReplicatio",
+                true,
+                "Allows the registry of Replicatio Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectMagicus = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectMagicus",
+                true,
+                "Allows the registry of Magicus Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+
+        allowAspectAerum = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectAerum",
+                true,
+                "Allows the registry of Aerum Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectIgnus = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectIgnus",
+                true,
+                "Allows the registry of Ignus Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectAqueus = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectAqueus",
+                true,
+                "Allows the registry of Aqueus Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectTerrum = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectTerrum",
+                true,
+                "Allows the registry of Terrum Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectOrdos = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectOrdos",
+                true,
+                "Allows the registry of Ordos Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+        allowAspectPerdotos = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectPerdotos",
+                true,
+                "Allows the registry of Perdotos Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+
+        allowAspectPrimordium = config
+            .get(
+                CAT_ASPECTS,
+                "allowAspectPrimordium",
+                true,
+                "Allows the registry of Primordium Aspect. *Only works if the game is restarted*")
+            .getBoolean();
+
         // Essentia
         // *Wireless related configs
         wirelessInterfacesMaxWorkThreads = config
@@ -153,6 +234,17 @@ public class EzacianCraftConfiguration {
                 16)
             .getInt();
 
+        // *Tube Pressure Valve
+        tubePressureValveMaxPumping = config
+            .get(
+                CAT_MACHINES,
+                "tubePressureValveMaxPumping",
+                256,
+                "The max amount of suction as pressure in the input side.",
+                1,
+                Integer.MAX_VALUE)
+            .getInt();
+
         // *extended workbench
         extraDiscountWorkbenchValue = config
             .get(
@@ -179,6 +271,18 @@ public class EzacianCraftConfiguration {
 
         EzacianCraftTypeRenders.WIRELESS_ESSENTIA_INTERFACES_RENDER_ID = config
             .get(CAT_RENDERING, "wirelessEssentiaInterfaceTypeRender", -1, genericRenderComment, -1, 1)
+            .getInt();
+
+        EzacianCraftTypeRenders.ASPECT_CROP_BLOCK_RENDER_ID = config
+            .get(CAT_RENDERING, "aspectCropTypeRender", -1, genericRenderComment, -1, 1)
+            .getInt();
+
+        EzacianCraftTypeRenders.TRANSPARENT_TUBE_RENDER_ID = config
+            .get(CAT_RENDERING, "transparentTubeTypeRender", -1, genericRenderComment, -1, 1)
+            .getInt();
+
+        EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID = config
+            .get(CAT_RENDERING, "customReservoirTypeRender", -1, genericRenderComment, -1, 1)
             .getInt();
 
         if (config.hasChanged()) {

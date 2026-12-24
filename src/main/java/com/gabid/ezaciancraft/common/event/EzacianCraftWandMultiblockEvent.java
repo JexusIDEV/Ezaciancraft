@@ -1,7 +1,9 @@
 package com.gabid.ezaciancraft.common.event;
 
-import static com.gabid.ezaciancraft.lib.EzacianArrayLibHelper.all2DArrayTrue;
-import static com.gabid.ezaciancraft.lib.EzacianArrayLibHelper.all3DArrayTrue;
+import static com.gabid.ezaciancraft.api.lib.EzacianArrayLibHelper.all2DArrayTrue;
+import static com.gabid.ezaciancraft.api.lib.EzacianArrayLibHelper.all3DArrayTrue;
+
+import javax.annotation.Nonnull;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,9 +12,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorage;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorageInterface;
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
 
 import cpw.mods.fml.common.network.NetworkRegistry;
 import thaumcraft.api.aspects.Aspect;
@@ -59,6 +61,7 @@ public class EzacianCraftWandMultiblockEvent implements IWandTriggerManager {
         }
 
         ItemWandCasting wandItem = (ItemWandCasting) wand.getItem();
+        assert wandItem != null;
         boolean hasEnoughVisToPerform = wandItem.consumeAllVisCrafting(
             wand,
             player,
@@ -159,6 +162,7 @@ public class EzacianCraftWandMultiblockEvent implements IWandTriggerManager {
         }
 
         ItemWandCasting wandItem = (ItemWandCasting) wand.getItem();
+        assert wandItem != null;
         boolean hasEnoughVisToPerform = wandItem.consumeAllVisCrafting(
             wand,
             player,
@@ -180,15 +184,7 @@ public class EzacianCraftWandMultiblockEvent implements IWandTriggerManager {
     }
 
     private static boolean replaceAdvancedEssentiaStorage(World world, int x, int y, int z) {
-        Block realAdvancedEssentiaStorage = EzacianCraftBlocks.advancedEssentiaStorage;
-        Block[][][] multiblockBlueprintFormed = {
-            { { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage },
-                { realAdvancedEssentiaStorage, null, realAdvancedEssentiaStorage },
-                { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage } },
-            { { null, null, null }, { null, realAdvancedEssentiaStorage, null }, { null, null, null } },
-            { { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage },
-                { realAdvancedEssentiaStorage, null, realAdvancedEssentiaStorage },
-                { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage } } };
+        Block[][][] multiblockBlueprintFormed = getMultiblockBlueprintFormed();
         int[][][] multiblockMetaDatas = { { { 1, 1, 1 }, { 1, 0, 1 }, { 1, 1, 1 } },
             { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, { { 2, 2, 2 }, { 2, 0, 2 }, { 2, 2, 2 } } };
 
@@ -244,6 +240,20 @@ public class EzacianCraftWandMultiblockEvent implements IWandTriggerManager {
         world.playSoundEffect((double) x + 0.5, (double) y + 0.5, (double) z + 0.5, "thaumcraft:wand", 1.0F, 1.0F);
 
         return true;
+    }
+
+    @Nonnull
+    private static Block[][][] getMultiblockBlueprintFormed() {
+        Block realAdvancedEssentiaStorage = EzacianCraftBlocks.advancedEssentiaStorage;
+        Block[][][] multiblockBlueprintFormed = {
+            { { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage },
+                { realAdvancedEssentiaStorage, null, realAdvancedEssentiaStorage },
+                { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage } },
+            { { null, null, null }, { null, realAdvancedEssentiaStorage, null }, { null, null, null } },
+            { { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage },
+                { realAdvancedEssentiaStorage, null, realAdvancedEssentiaStorage },
+                { realAdvancedEssentiaStorage, realAdvancedEssentiaStorage, realAdvancedEssentiaStorage } } };
+        return multiblockBlueprintFormed;
     }
 
     @Override

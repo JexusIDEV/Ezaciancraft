@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.common.items.debug;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import java.util.Collection;
 import java.util.List;

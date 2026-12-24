@@ -4,7 +4,7 @@ import static com.gabid.ezaciancraft.CoreMod.MODID;
 
 import java.util.function.Function;
 
-import com.gabid.ezaciancraft.lib.render.RainbowColor;
+import com.gabid.ezaciancraft.api.lib.render.RainbowColor;
 
 import thaumcraft.api.aspects.Aspect;
 

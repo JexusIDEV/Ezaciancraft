@@ -86,7 +86,8 @@ tile.wirelessEssentiaInterface.1.name=Input Wireless Interface of Essentia
 tile.etherealAccelerator.name=Ethereal Accelerator
 tile.advancedEssentiaStorage.name=Advanced Block of Essentia Storage
 tile.transparentTube.name=Transparent Essentia Tube
-tile.upgradedBufferTube.name=Upgraded Essentia Buffer Tube
+tile.upgradedBufferTube.name=Upgraded Essentia Regulator
+tile.tubePressureValve.name=Suction Pump
 
 tile.aspectCrop.name=Crop Aspect
 
@@ -208,10 +209,19 @@ tc.research_name.MAGIC_ALLOY_JAR=Jars of Magic Alloy
 tc.research_text.MAGIC_ALLOY_JAR=Does this even make sense?
 
 tc.research_name.MAGIC_ALLOY_RESERVOIR=Magic Alloy Essentia Reservoir
-tc.research_text.MAGIC_ALLOY_RESERVOIR=Irremediable
+tc.research_text.MAGIC_ALLOY_RESERVOIR=Hopeless...
 
 tc.research_name.ADVANCED_ESSENTIA_STORAGE=Advanced Essentia Storage
 tc.research_text.ADVANCED_ESSENTIA_STORAGE=Absolute infinity!
+
+tc.research_name.TRANSPARENT_TUBE=Transparent Essentia Tube
+tc.research_text.TRANSPARENT_TUBE=I want to see what's stored
+
+tc.research_name.TUBE_PRESSURE_VALVE=Suction Pump
+tc.research_text.TUBE_PRESSURE_VALVE=Under Pressure!
+
+tc.research_name.UPGRADED_BUFFER_TUBE=Upgraded Essentia Regulator
+tc.research_text.UPGRADED_BUFFER_TUBE=Storage, UNITE!
 
 ##research pages
 ezaciancraft.research_page.GETTING_STARTED.1=After a long period of boredom, unsure of which field to research within the §lThaumonomicon§r,<BR>you come across a peculiar entry describing an entirely unknown culture. It does not seem to belong to Humans (Steves) at all, but rather to beings from outer space, originating from a distant planet known as: §l"CRIPTUS"§r.<BR>The writing is undoubtedly §lunique§r, but fortunately, you manage to find an alphabet that seems as though §o§lsomeone§r left it behind for you to understand.<LINE>
@@ -241,8 +251,8 @@ ezaciancraft.research_page.WIRELESS_INTERFACES.1=Fed up with the hassle of manag
 ezaciancraft.research_page.WIRELESS_INTERFACES.2=This makes handling Essentia over long distances far more efficient and greatly simplifies interaction with Essentia Magic Mirrors.<BR>Its operation is extremely simple: the interface reads from a volume of 16x16x16 blocks (configurable) via jars or mirrors that facilitate the deposit or extraction of stored essence, depending on whether the interface is configured for input or output. The interfaces also prioritize jars based on proximity—handling the nearest ones first—with a limit of up to 8 simultaneous processes (configurable) per jar of equal priority.
 ezaciancraft.research_page.WIRELESS_INTERFACES.3=They also measure the quantity and pressure involved—with one factor acting as a score penalty and the other as a bonus—which are crucial considerations in complex systems.<BR>Additionally, they can be locked using Redstone should advanced automation be required.
 
-ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.1=With your accumulated knowledge of both the basic and advanced furnaces, you dared to create a hybrid—an efficient and compact device that combines the strengths of both worlds.<BR>The S.V.M. Alchemical Furnace offers significantly greater capacity than a standard furnace and can withstand increased pressure, supporting up to 8 alembics simultaneously.
-ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.2=It also possesses an even more remarkable feature: when using "Arcane Bellows" around the furnace, the processing speed increases without reducing fuel efficiency.<BR>It is, without a doubt, a beautifully engineered and immensely powerful creation...
+ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.1=With your accumulated knowledge of both the basic and advanced furnaces, you dared to create a hybrid—an efficient and compact device that combines the strengths of both worlds.<BR>The S.V.M. Alchemical Furnace offers significantly greater capacity than a standard furnace and can withstand increased pressure, supporting up to 8 alembics simultaneously (configurable).
+ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.2=It also possesses an even more remarkable feature: when using "Arcane Bellows" around the furnace, the processing speed increases without reducing fuel efficiency.<BR>Just like the original furnace, it can also use Centi-Vis as a substitute to fuel it, but doing so will cause it to lose the ability to use conventional fuels.<BR>It is, without a doubt, a beautifully engineered and immensely powerful creation...
 
 ezaciancraft.research_page.ADVANCED_ARCANE_WORKBENCH.1=With sufficient Vis and a number of rare materials you have gathered over time—such as catalysts—you have managed to create something truly remarkable.<BR>An enhanced version of the Arcane Workbench, capable of accepting staves for arcane crafting processes that the original table could not withstand. Additionally, the workbench provides an inherent Vis discount, which can stack with wand bonuses (WIP), resulting in reduced Vis consumption and far more efficient usage.
 ezaciancraft.research_page.ADVANCED_ARCANE_WORKBENCH.2=     §l§nMULTIBLOCK FORMATION§r<LINE> To assemble the multiblock, simply follow the recipe and pattern shown on the previous page. Ensure your wand contains the required amount of Vis, then right-click the center of the structure to form it. To use it, simply interact with any block within the completed structure to access its inventory.
@@ -287,7 +297,7 @@ ezaciancraft.research_page.ROD_advanced_primal_staff.1=Following your previous r
 
 ezaciancraft.research_page.MAGIC_ALLOY.1=After much contemplation upon obtaining the Primordial Pearl, you come to realize that with your new material—beyond its potential for crafting various intriguing creations—you could use it to “bind” Thaumium with Void Metal and Shadowmetal, thus forming a metalloïd that behaves as an exceptionally strong yet durable magical conductor. Nevertheless, the intense, volatile persistence of Void Metal remains evident, and it still suffers from the issue of Warp. Even so, with this material you are now capable of creating constructs that are not strictly bound to magic alone.
 
-ezaciancraft.research_page.CAP_magic_alloy.1=With your new material, you believed it would be feasible to utilize shadow-infused Void Metal to create a new wand cap. This cap is capable of granting a total discount of 7.5%—an absurdly formidable yet understandable outcome. Reaching this point is the work of a damaged and unhinged individual—myself, a Thaumaturge. How is this even possible!?
+ezaciancraft.research_page.CAP_magic_alloy.1=With your new material, you believed it would be feasible to utilize shadow-infused Void Metal to create a new wand cap. This cap is capable of granting a total discount of 7.5%—an absurdly formidable yet understandable outcome. Reaching this point is the work of a damaged and unhinged individual like myself... Thaumaturge... How is this even possible!?
 
 ezaciancraft.research_page.MAGIC_ALLOY_TRAVELLER_BOOTS.1=As expected, your feet grow weary despite wearing the common Boots of the Traveller. Clearly, we are not ordinary beings; and in this case, with your new material, you have chosen to craft boots that provide unmatched comfort and freedom. By imbuing them with materials such as shadow-infused Void Metal, feathers, and other components, you obtain boots that allow you to jump up to 5 blocks high and move at a running speed of 24 blocks per second—these are the definitive boots!
 
@@ -301,6 +311,13 @@ ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.1=After thinking about it f
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.2=You required the use of all your new resources to build it, and this led you to the idea of using this block to create the storage you had long desired—the one that wouldn’t let you sleep.<BR>Even so, it is possible that this new construct could be used for other purposes in the future.
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.3=And as you envisioned in your original idea, the primary use of this block is to create an essentia storage system capable of holding absurd amounts in a stable and separated way. Additionally, it features multiple interfaces that allow insertion from below and extraction from above. This construct also prioritizes extracting whichever essentia is most abundant, but it can still absorb others without issue, and filtered tubes can be used to insert or extract specific aspects into the system.
 
+ezaciancraft.research_page.TRANSPARENT_TUBE.1=After using your new tubes for a while and researching the aspect of Vitreus, you realize that handling these tubes without being able to see what they contain has become a burden.<BR>So you decided to use glass as the main outer ingredient and add more primal aspects to craft it—surprisingly, it works very well.<BR>Of course, the tube works just like an ordinary tube, except that you can see the Essentia inside it and which direction it flows through suction.
+
+ezaciancraft.research_page.TUBE_PRESSURE_VALVE.1=After analyzing in depth how pipe systems and their components work, you always noticed a problem with these systems...<BR>It has to do with managing pressure and suction: having to handle everything so crudely is frustrating, but then you remember an object that could help you with all of this.<BR>OF COURSE, Arcane Bellows are the solution... Combining them with the necessary tubes, you create...
+ezaciancraft.research_page.TUBE_PRESSURE_VALVE.2=A Suction Pump.<BR>Its operation is simple: in its menu you set the suction that the input of the network will have, while the output always has low suction, no more than zero, to draw out the Essentia and adapt to the other network.<BR>It can also be used as a valve; it can be locked with Redstone and emits its current pressure to a comparator. Furthermore, it can be rotated like a Reservoir with a right-click, and you can also rotate the valve face itself by left-clicking on another face of the block.<BR>Simply beautiful...
+
+ezaciancraft.research_page.UPGRADED_BUFFER_TUBE.1=Having obtained some Crystalyium and noting the significant limitations in the capacity of the Essentia Regulators, you decided to use the material along with Thaumium to create Regulators capable of holding four times as much.<BR>So, no more clogs in your systems ever again...
+
 #container and screens
 ##Shadow V.M. Alchemy Furnace
 container.shadowAlchemyFurnace.title=S. V. M. Alchemical Furnace
@@ -309,6 +326,8 @@ gui.shadowAlchemyFurnace.burnProgress=Burned:
 gui.shadowAlchemyFurnace.cookProgress=Progress: 
 ## extended ARCAne workbench
 container.extendedArcaneWorkbench.title=Extended Arcane Workbench
+## pump
+gui.tubePressureValve.title=Suction Pump
 
 #Aspects Description
 tc.aspect.spazio=Space, Volume

@@ -4,7 +4,7 @@ import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_VOID_CORE_PICKAXE;
 import static com.gabid.ezaciancraft.api.EzacianCraftNBTConstants.TOOL_MODE;
 import static com.gabid.ezaciancraft.api.EzacianCraftTranslations.*;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.gabid.ezaciancraft.api.EzacianToolMaterials;
 import com.gabid.ezaciancraft.api.common.items.EzacianToolHelper;
 import com.gabid.ezaciancraft.api.common.items.IEzacianTool;
-import com.gabid.ezaciancraft.lib.nbt.NBTHelper;
+import com.gabid.ezaciancraft.api.lib.nbt.NBTHelper;
 
 import thaumcraft.api.IWarpingGear;
 import thaumcraft.common.blocks.BlockJar;

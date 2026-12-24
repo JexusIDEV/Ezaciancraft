@@ -1,6 +1,6 @@
 package com.gabid.ezaciancraft.api.common.blocks;
 
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID;
 
 import java.util.List;
 
@@ -8,21 +8,25 @@ import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomReservoirTE;
 
 import lombok.Getter;
 import lombok.Setter;
+import thaumcraft.api.aspects.Aspect;
+import thaumcraft.api.aspects.AspectList;
 import thaumcraft.common.blocks.BlockEssentiaReservoir;
 import thaumcraft.common.config.ConfigBlocks;
+import thaumcraft.common.config.ConfigItems;
+import thaumcraft.common.items.ItemEssence;
 
 @Getter
 @Setter
@@ -31,7 +35,6 @@ public class EzacianCustomBlockReservoir extends BlockEssentiaReservoir {
     private final String materialNameReservoir;
     private final String modidRoot;
     protected int newEssentiaMaxAmount;
-    protected IIcon glassIcon;
     private boolean usesCustomGlassTex;
 
     /// @param _newEssentiaMaxAmount how much can handle the reservoir within all the aspects stored
@@ -45,8 +48,8 @@ public class EzacianCustomBlockReservoir extends BlockEssentiaReservoir {
         this.newEssentiaMaxAmount = _newEssentiaMaxAmount;
         this.materialNameReservoir = _materialNameReservoir;
         this.modidRoot = _modidRoot;
-        this.setCreativeTab(tabToRegister);
         this.usesCustomGlassTex = _usesCustomGlassTex;
+        this.setCreativeTab(tabToRegister);
     }
 
     @Override
@@ -73,20 +76,10 @@ public class EzacianCustomBlockReservoir extends BlockEssentiaReservoir {
             ResourceLocation res = new ResourceLocation(
                 this.modidRoot,
                 this.materialNameReservoir + "_essentiaReservoirGlass");
-            this.glassIcon = ir.registerIcon(res.toString());
+            this.icon = ir.registerIcon(res.toString());
         } else {
-            this.glassIcon = ir.registerIcon("thaumcraft:essentiareservoir");
+            super.registerBlockIcons(ir);
         }
-    }
-
-    @Override
-    public IIcon getIcon(int side, int meta) {
-        return this.glassIcon;
-    }
-
-    @Override
-    public IIcon getIcon(IBlockAccess worldIn, int x, int y, int z, int side) {
-        return this.glassIcon;
     }
 
     @SuppressWarnings("unchecked")
@@ -116,9 +109,10 @@ public class EzacianCustomBlockReservoir extends BlockEssentiaReservoir {
         }
     }
 
-    public void breakBlock(World world, int x, int y, int z, Block par5, int par6) {
+    @Override
+    public void onBlockHarvested(World world, int x, int y, int z, int meta, EntityPlayer player) {
         TileEntity te = world.getTileEntity(x, y, z);
-        if (te instanceof EzacianCustomReservoirTE resTE) {
+        if (te instanceof EzacianCustomReservoirTE resTE && !player.capabilities.isCreativeMode) {
             int sz = resTE.getAspects()
                 .visSize() / 16;
             int q = 0;
@@ -143,7 +137,65 @@ public class EzacianCustomBlockReservoir extends BlockEssentiaReservoir {
                 }
             }
         }
+    }
 
-        super.breakBlock(world, x, y, z, par5, par6);
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block par5, int par6) {}
+
+    @Override
+    public boolean onBlockActivated(World worldIn, int x, int y, int z, EntityPlayer player, int side, float subX,
+        float subY, float subZ) {
+        ItemStack heldItem = player.getHeldItem();
+        TileEntity te = worldIn.getTileEntity(x, y, z);
+
+        if (te instanceof EzacianCustomReservoirTE reservoirTE) {
+            if (heldItem != null && heldItem.getItem() == ConfigItems.itemEssence) {
+                return this.dealWithPhial(worldIn, player, x, y, z, reservoirTE);
+            } else {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private boolean dealWithPhial(World world, EntityPlayer player, int x, int y, int z,
+        EzacianCustomReservoirTE reservoirTE) {
+        ItemStack heldItem = player.getHeldItem();
+        // Store essentia from a filled phial into the reservoir (no draining back out).
+        if (heldItem.getItemDamage() != 0) {
+            final AspectList phialContent = ((ItemEssence) ConfigItems.itemEssence).getAspects(heldItem);
+            if (phialContent != null && phialContent.size() == 1) {
+                final Aspect phialAspect = phialContent.getAspects()[0];
+                if (reservoirTE.getAspects()
+                    .visSize() + 8 <= reservoirTE.maxAmount && reservoirTE.doesContainerAccept(phialAspect)) {
+                    if (world.isRemote) {
+                        player.swingItem();
+                        return false;
+                    }
+
+                    if (reservoirTE.addToContainer(phialAspect, 8) == 0) {
+                        world.markBlockForUpdate(x, y, z);
+                        reservoirTE.markDirty();
+                        heldItem.stackSize--;
+
+                        // Drop on ground if there's no inventory space
+                        if (!player.inventory.addItemStackToInventory(new ItemStack(ConfigItems.itemEssence, 1, 0))) {
+                            world.spawnEntityInWorld(
+                                new EntityItem(
+                                    world,
+                                    (float) x + 0.5F,
+                                    (float) y + 0.5F,
+                                    (float) z + 0.5F,
+                                    new ItemStack(ConfigItems.itemEssence, 1, 0)));
+                        }
+
+                        world.playSoundAtEntity(player, "game.neutral.swim", 0.25F, 1.0F);
+                        player.inventoryContainer.detectAndSendChanges();
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

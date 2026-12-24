@@ -32,10 +32,10 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 import net.minecraftforge.event.world.BlockEvent;
 
+import com.gabid.ezaciancraft.api.lib.world.BlockFinder;
+import com.gabid.ezaciancraft.api.lib.world.math.Coord4D;
 import com.gabid.ezaciancraft.api.oredict.OreDictUtils;
 import com.gabid.ezaciancraft.common.items.tools.VoidStaffOfPrimalReconstructorItem;
-import com.gabid.ezaciancraft.lib.world.BlockFinder;
-import com.gabid.ezaciancraft.lib.world.math.Coord4D;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import thaumcraft.common.Thaumcraft;

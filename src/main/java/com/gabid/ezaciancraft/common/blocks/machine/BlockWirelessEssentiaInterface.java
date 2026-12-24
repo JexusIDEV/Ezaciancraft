@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.common.blocks.machine;
 
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_WIRELESS_ESSENTIA_INTERFACE;
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.WIRELESS_ESSENTIA_INTERFACES_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.WIRELESS_ESSENTIA_INTERFACES_RENDER_ID;
 import static thaumcraft.common.Thaumcraft.MODID;
 
 import java.util.List;

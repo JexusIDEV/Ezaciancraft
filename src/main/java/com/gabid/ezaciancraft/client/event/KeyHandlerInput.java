@@ -9,9 +9,9 @@ import org.lwjgl.input.Keyboard;
 
 import com.gabid.ezaciancraft.api.common.items.IEzacianPrimalTool;
 import com.gabid.ezaciancraft.api.common.items.IEzacianTool;
-import com.gabid.ezaciancraft.common.network.EzacianNetworkHandler;
-import com.gabid.ezaciancraft.common.network.client.PacketUpdateEzacianModeTool;
-import com.gabid.ezaciancraft.common.network.client.PacketUpdateEzacianPrimalModeTool;
+import com.gabid.ezaciancraft.api.common.network.client.PacketUpdateEzacianModeTool;
+import com.gabid.ezaciancraft.api.common.network.client.PacketUpdateEzacianPrimalModeTool;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftNetworkHandler;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -50,7 +50,8 @@ public class KeyHandlerInput {
                 ItemStack toolStack = player.getHeldItem();
                 if (toolStack != null && toolStack.getItem() instanceof IEzacianTool toolItem) {
                     toolItem.changeMode(toolStack);
-                    EzacianNetworkHandler.sendToServer(new PacketUpdateEzacianModeTool(toolItem.getMode(toolStack)));
+                    EzacianCraftNetworkHandler
+                        .sendToServer(new PacketUpdateEzacianModeTool(toolItem.getMode(toolStack)));
                 }
             }
         } else {
@@ -66,7 +67,7 @@ public class KeyHandlerInput {
                     toolItem.changeBehaviour(
                         toolStack,
                         Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT));
-                    EzacianNetworkHandler.sendToServer(
+                    EzacianCraftNetworkHandler.sendToServer(
                         new PacketUpdateEzacianPrimalModeTool(
                             toolItem.getBehaviour(toolStack),
                             toolItem.getSubMode(toolStack),
@@ -86,7 +87,7 @@ public class KeyHandlerInput {
                     toolItem.changeSubMode(
                         toolStack,
                         Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT));
-                    EzacianNetworkHandler.sendToServer(
+                    EzacianCraftNetworkHandler.sendToServer(
                         new PacketUpdateEzacianPrimalModeTool(
                             toolItem.getBehaviour(toolStack),
                             toolItem.getSubMode(toolStack),
@@ -106,7 +107,7 @@ public class KeyHandlerInput {
                     toolItem.changeAOE(
                         toolStack,
                         Keyboard.isKeyDown(Keyboard.KEY_LSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT));
-                    EzacianNetworkHandler.sendToServer(
+                    EzacianCraftNetworkHandler.sendToServer(
                         new PacketUpdateEzacianPrimalModeTool(
                             toolItem.getBehaviour(toolStack),
                             toolItem.getSubMode(toolStack),

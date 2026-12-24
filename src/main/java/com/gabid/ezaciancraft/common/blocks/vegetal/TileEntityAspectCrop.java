@@ -2,12 +2,12 @@ package com.gabid.ezaciancraft.common.blocks.vegetal;
 
 import java.util.Random;
 
-import lombok.Getter;
-import lombok.Setter;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import lombok.Getter;
+import lombok.Setter;
 import thaumcraft.api.TileThaumcraft;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;

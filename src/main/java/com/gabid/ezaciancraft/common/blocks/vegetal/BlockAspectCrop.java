@@ -2,8 +2,8 @@ package com.gabid.ezaciancraft.common.blocks.vegetal;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ASPECT_CROP_BASENAME;
-import static com.gabid.ezaciancraft.registry.EzacianCraftItems.aspectSeeds;
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.ASPECT_CROP_BLOCK_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftItems.aspectSeeds;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.ASPECT_CROP_BLOCK_RENDER_ID;
 import static thaumcraft.common.config.ConfigItems.itemCrystalEssence;
 
 import java.util.ArrayList;

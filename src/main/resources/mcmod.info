@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "${modId}",
 		"name": "${modName}",
-		"description": "A Thaumcraft Addon which adds own lore and a lot of interesting machines, items and progression.\n\n?Enjoy the mod!",
+		"description": "A Thaumcraft Addon which adds own lore and a lot of interesting machines, items and progression.\n\nEnjoy the mod!",
 		"version": "${modVersion}",
 		"mcversion": "${minecraftVersion}",
 		"url": "https://www.curseforge.com/minecraft/mc-mods/ezaciancraft",

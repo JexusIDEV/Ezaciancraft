@@ -3,8 +3,6 @@ package com.gabid.ezaciancraft.common.blocks.tileentity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.common.blocks.machine.BlockUpgradedBufferTube;
-
 import lombok.Getter;
 import lombok.Setter;
 import thaumcraft.api.ThaumcraftApiHelper;

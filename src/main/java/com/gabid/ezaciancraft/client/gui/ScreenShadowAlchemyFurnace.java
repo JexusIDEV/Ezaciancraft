@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.client.gui;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
-import static com.gabid.ezaciancraft.lib.math.EzacianGuiContainerMathHelper.getScaledValue;
+import static com.gabid.ezaciancraft.api.lib.math.EzacianGuiContainerMathHelper.getScaledValue;
 import static java.lang.String.format;
 import static org.lwjgl.opengl.GL11.GL_BLEND;
 
@@ -17,11 +17,11 @@ import net.minecraft.util.StatCollector;
 import org.lwjgl.opengl.GL11;
 
 import com.gabid.ezaciancraft.api.EzacianCraftTranslations;
+import com.gabid.ezaciancraft.api.lib.client.gui.EzacianGuiUtils;
+import com.gabid.ezaciancraft.api.lib.math.EzacianGuiContainerMathHelper;
+import com.gabid.ezaciancraft.api.lib.render.ColorHelper;
 import com.gabid.ezaciancraft.common.blocks.container.ContainerShadowAlchemyFurnace;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityShadowAlchemyFurnace;
-import com.gabid.ezaciancraft.lib.client.gui.EzacianGuiUtils;
-import com.gabid.ezaciancraft.lib.math.EzacianGuiContainerMathHelper;
-import com.gabid.ezaciancraft.lib.render.ColorHelper;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

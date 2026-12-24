@@ -50,6 +50,10 @@ dependencies {
     implementation(rfg.deobf("curse.maven:thaumcraft-integration-1018962:6151131"))
     implementation(rfg.deobf("curse.maven:salis-arcana-1162488:9402623"))
     devOnlyNonPublishable(rfg.deobf("curse.maven:nemexlib-1309661:8866478"))
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:MagicBees:2.11.3-GTNH:dev")
+
+    devOnlyNonPublishable(rfg.deobf("curse.maven:tabula-minecraft-modeler-229092:2232293"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:ichunutil-229060:2338148"))
 
     //thaum nei
 

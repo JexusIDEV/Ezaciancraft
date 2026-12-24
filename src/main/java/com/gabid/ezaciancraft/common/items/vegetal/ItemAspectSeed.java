@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.common.items.vegetal;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ASPECT_SEED_BASENAME;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_RESOURCES_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_RESOURCES_TAB;
 
 import java.util.List;
 
@@ -21,8 +21,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
 import com.gabid.ezaciancraft.common.blocks.vegetal.TileEntityAspectCrop;
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

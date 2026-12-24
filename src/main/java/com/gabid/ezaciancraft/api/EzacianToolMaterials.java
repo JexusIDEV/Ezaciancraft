@@ -14,5 +14,5 @@ public class EzacianToolMaterials {
     public static ItemArmor.ArmorMaterial armorShadowVoidMetalMaterial = EnumHelper
         .addArmorMaterial("SHADOW_VOID_METAL", 380, new int[] { 6, 9, 9, 0 }, 80);
     public static ItemArmor.ArmorMaterial armorMagicAlloyMaterial = EnumHelper
-        .addArmorMaterial("MAGIC_ALLOY", 800, new int[] { 8, 12, 12, 6 }, 80);
+        .addArmorMaterial("MAGIC_ALLOY", 800, new int[] { 8, 12, 12, 6 }, 100);
 }

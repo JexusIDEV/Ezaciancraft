@@ -5,8 +5,10 @@ import net.minecraft.util.ResourceLocation;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import lombok.Getter;
 import thaumcraft.api.TileThaumcraft;
 
+@Getter
 public class EzacianCustomJarBaseTE extends TileThaumcraft {
 
     ResourceLocation texture = new ResourceLocation("thaumcraft", "textures/models/jar.png");
@@ -29,7 +31,4 @@ public class EzacianCustomJarBaseTE extends TileThaumcraft {
         super.updateEntity();
     }
 
-    public ResourceLocation getTexture() {
-        return this.texture;
-    }
 }

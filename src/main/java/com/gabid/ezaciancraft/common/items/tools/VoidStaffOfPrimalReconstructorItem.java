@@ -15,7 +15,7 @@ import static com.gabid.ezaciancraft.api.EzacianCraftTranslations.ezacianPrimalT
 import static com.gabid.ezaciancraft.api.EzacianCraftTranslations.ezacianPrimalToolSubModeTranslation;
 import static com.gabid.ezaciancraft.api.EzacianCraftTranslations.ezacianPrimalToolSubModeVeinTranslation;
 import static com.gabid.ezaciancraft.api.common.items.EzacianToolHelper.hoeInArea;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -58,8 +58,8 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import com.gabid.ezaciancraft.api.EzacianToolMaterials;
 import com.gabid.ezaciancraft.api.common.items.EzacianToolHelper;
 import com.gabid.ezaciancraft.api.common.items.IEzacianPrimalTool;
+import com.gabid.ezaciancraft.api.lib.nbt.NBTHelper;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftMiscRegistry;
-import com.gabid.ezaciancraft.lib.nbt.NBTHelper;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Sets;
 

@@ -2,6 +2,7 @@ package com.gabid.ezaciancraft.common.blocks.machine;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_TRANSPARENT_TUBE;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.TRANSPARENT_TUBE_RENDER_ID;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,7 +50,12 @@ public class BlockTransparentTube extends BlockTube {
     @Override
     public void registerBlockIcons(IIconRegister reg) {
         IIcon pipeIcon = reg.registerIcon(new ResourceLocation(MODID, "transparent_pipe").toString());
+        IIcon fittingIcon = reg.registerIcon(new ResourceLocation(MODID, "transparent_pipe_1").toString());
+        IIcon standardPipeIcon = reg.registerIcon(new ResourceLocation("thaumcraft", "pipe_1").toString());
+
         Arrays.fill(this.icon, pipeIcon);
+        this.icon[1] = fittingIcon;
+        this.icon[2] = standardPipeIcon;
         this.iconValve = pipeIcon;
     }
 
@@ -72,7 +78,13 @@ public class BlockTransparentTube extends BlockTube {
     }
 
     @Override
-    public int onBlockPlaced(World worldIn, int x, int y, int z, int side, float subX, float subY, float subZ, int meta) {
+    public int getRenderType() {
+        return TRANSPARENT_TUBE_RENDER_ID;
+    }
+
+    @Override
+    public int onBlockPlaced(World worldIn, int x, int y, int z, int side, float subX, float subY, float subZ,
+        int meta) {
         return 0;
     }
 

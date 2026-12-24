@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.common.items;
 
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_EZACIAN_PLATES_BASENAME;
-import static com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab.EZACIANCRAFT_RESOURCES_TAB;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_RESOURCES_TAB;
 
 import java.util.List;
 

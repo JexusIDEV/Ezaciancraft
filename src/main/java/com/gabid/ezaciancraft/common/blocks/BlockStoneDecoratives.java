@@ -16,7 +16,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
-public class BlockStoneDecoratives extends Block {
+import thaumcraft.api.crafting.IInfusionStabiliser;
+
+public class BlockStoneDecoratives extends Block implements IInfusionStabiliser {
 
     public IIcon ezacianChiseledSymbol;
 
@@ -68,5 +70,10 @@ public class BlockStoneDecoratives extends Block {
             default:
                 return super.getExplosionResistance(par1Entity, world, x, y, z, explosionX, explosionY, explosionZ);
         }
+    }
+
+    @Override
+    public boolean canStabaliseInfusion(World world, int x, int y, int z) {
+        return true;
     }
 }

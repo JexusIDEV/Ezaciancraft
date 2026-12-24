@@ -9,8 +9,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.gabid.ezaciancraft.api.common.items.ItemCustomFortressArmor;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab;
 import com.gabid.ezaciancraft.api.registry.EzacianCraftMiscRegistry;
-import com.gabid.ezaciancraft.registry.EzacianCraftCreativeTab;
 
 import thaumcraft.api.IWarpingGear;
 import thaumcraft.api.aspects.Aspect;

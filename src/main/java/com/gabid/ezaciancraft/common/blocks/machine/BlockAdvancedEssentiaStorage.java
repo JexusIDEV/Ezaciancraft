@@ -1,7 +1,7 @@
 package com.gabid.ezaciancraft.common.blocks.machine;
 
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.UNLOCALE_ADVANCED_ESSENTIA_STORAGE;
-import static com.gabid.ezaciancraft.registry.EzacianCraftTypeRenders.WIRELESS_ESSENTIA_INTERFACES_RENDER_ID;
+import static com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders.WIRELESS_ESSENTIA_INTERFACES_RENDER_ID;
 import static thaumcraft.common.Thaumcraft.MODID;
 
 import net.minecraft.block.Block;
@@ -15,9 +15,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorage;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityAdvancedEssentiaStorageInterface;
-import com.gabid.ezaciancraft.registry.EzacianCraftBlocks;
 
 import thaumcraft.api.aspects.AspectList;
 import thaumcraft.common.config.ConfigBlocks;

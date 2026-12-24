@@ -85,7 +85,8 @@ tile.wirelessEssentiaInterface.1.name=Interfaz Inalámbrica de Entrada de Esenci
 tile.etherealAccelerator.name=Acelerador Etéreo
 tile.advancedEssentiaStorage.name=Bloque Avanzado de Almacenamiento de Esencia
 tile.transparentTube.name=Tubo de Esencia Transparente
-tile.upgradedBufferTube.name=Tubo de Esencia Búfer Mejorado
+tile.upgradedBufferTube.name=Regulador de Esencia Mejorado
+tile.tubePressureValve.name=Bomba de Succión
 
 tile.aspectCrop.name=Cultivo de Aspecto
 
@@ -195,7 +196,7 @@ tc.research_name.MAGIC_ALLOY=Aleación Mágica
 tc.research_text.MAGIC_ALLOY=¡Conductor resistente mágico!
 
 tc.research_name.CAP_magic_alloy=Cubiertos de Varita de Aleación Mágica
-tc.research_text.CAP_magic_alloy=No... 
+tc.research_text.CAP_magic_alloy=No...
 
 tc.research_name.MAGIC_ALLOY_TRAVELLER_BOOTS=Botas del Viajero de Aleación Mágica
 tc.research_text.MAGIC_ALLOY_TRAVELLER_BOOTS=¡Correr como Sonic!
@@ -207,10 +208,19 @@ tc.research_name.MAGIC_ALLOY_JAR=Tarros de Aleación Mágica
 tc.research_text.MAGIC_ALLOY_JAR=¿Siquiera esto tiene sentido?
 
 tc.research_name.MAGIC_ALLOY_RESERVOIR=Reservorio de Aleación Mágica
-tc.research_text.MAGIC_ALLOY_RESERVOIR=Irremediable
+tc.research_text.MAGIC_ALLOY_RESERVOIR=Irremediable...
 
 tc.research_name.ADVANCED_ESSENTIA_STORAGE=Almacenamiento Avanzado de Esencia
 tc.research_text.ADVANCED_ESSENTIA_STORAGE=¡Infinidad Absoluta!
+
+tc.research_name.TRANSPARENT_TUBE=Tubo de Esencia Transparente
+tc.research_text.TRANSPARENT_TUBE=Quiero ver que contiene
+
+tc.research_name.TUBE_PRESSURE_VALVE=Bomba de Succión
+tc.research_text.TUBE_PRESSURE_VALVE=¡Sobre Presión!
+
+tc.research_name.UPGRADED_BUFFER_TUBE=Regulador de Esencia Mejorado
+tc.research_text.UPGRADED_BUFFER_TUBE=Almacenamiento, UNIRSE!
 
 ##research pages
 ezaciancraft.research_page.GETTING_STARTED.1=Después de haber quedado aburrido por mucho tiempo en que campo investigar en el §lTaumonomicon§r.<BR>Encuentras con una entrada particular que se relaciona con una cultura completamente desconocida y que pareciera no pertenecer exactamente a los Humanos (Steves), la cual vienen del espacio y un planeta notablemente lejano llamado: §l“CRIPTUS”§r.<BR>La escritura definitivamente es §lpropia§r, pero tienes la suerte de encontrar un alfabeto que parece que §o§lalguien§r de forma remota te la escribió para ti.<LINE>
@@ -240,8 +250,8 @@ ezaciancraft.research_page.WIRELESS_INTERFACES.1=Después de quedar harto con el
 ezaciancraft.research_page.WIRELESS_INTERFACES.2=Su funcionamiento no puede ser más que simple, básicamente la interfaz lee de un volumen de 16*16*16 bloques (Configurable)  por jarrones o espejos que ayuden a aceptar o extraer la esencia guardada de estos, dependiendo de si la interfaz es una entrada o salida.<BR>Las interfaces también tienen la capacidad de evaluar los jarrones mas cercanos a los más lejanos en prioridad de máximo de 8 procesos simultáneos (Configurable) por cada jarrón con prioridad similar. 
 ezaciancraft.research_page.WIRELESS_INTERFACES.3=Estos también hacen lectura de la cantidad que estos tengan y su presión, el cual uno es una penalización en su puntaje y el otro un bonus, los cuales son muy importantes a considerar en sistemas complejos.<BR>También estos tendrán la posibilidad de ser bloqueados por redstone en caso de que requieran de alguna automatización avanzada.
 
-ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.1=De alguna manera, conseguiste con tus conocimientos del horno original y el avanzado; Te atreviste a crear una amalgamación de estos dos y tener lo mejor de los dos mundos, ¡ser compacto pero poderoso!<BR>El Horno Alquímico de M. V. E. es la combinación de ambos, tiene una capacidad mucho mas incrementada que el horno normal y también poder tener más presión con la cantidad de alambiques que puede manejar; ¡Que hasta este punto son 8!
-ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.2=Pero también tiene algo aun mas fascinante, si usas los "Fuelles Arcanos" alrededor del horno, incrementara la tasa de procesado del material sin perder el calor del combustible.<BR>Es simplemente una hermosa y absurdamente potente creación...
+ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.1=De alguna manera, conseguiste con tus conocimientos del horno original y el avanzado; Te atreviste a crear una amalgamación de estos dos y tener lo mejor de los dos mundos, ¡ser compacto pero poderoso!<BR>El Horno Alquímico de M. V. E. es la combinación de ambos, tiene una capacidad mucho más incrementada que el horno normal y también poder tener más presión con la cantidad de alambiques que puede manejar; ¡Que hasta este punto son 8! (Configurable)
+ezaciancraft.research_page.SHADOW_ALCHEMY_FURNACE.2=Pero también tiene algo aún más fascinante, si usas los "Fuelles Arcanos" alrededor del horno, incrementará la tasa de procesado del material sin perder el calor del combustible.<BR>También de paso al igual que el horno original, también se puede usar Centi-Vis como sustituto para alimentarlo; pero perderá la capacidad de usar combustibles convencionales como consecuencia.<BR>Aun así es simplemente una hermosa y absurdamente potente creación...
 
 ezaciancraft.research_page.ADVANCED_ARCANE_WORKBENCH.1=Con suficiente vis y algunos materiales particulares que conseguiste recopilar con el tiempo como catalizadores, has podido crear algo magnifico.<BR>Una versión mejorada de la mesa arcana con la posibilidad de aceptar bastones en los crafteos mágicos arcanos que la mesa original no podía aguantar; La mesa provee también de un descuento inicial que se complementa a las de las varitas (WIP) que hace el gasto menos de vis y un uso mas eficiente de esta.
 ezaciancraft.research_page.ADVANCED_ARCANE_WORKBENCH.2=      §l§nFORMAR MULTIBLOQUE§r<LINE> Para formar el multibloque, solo sigue la receta y patrón que muestra la pagina anterior y tener la cantidad de vis esperada en tu varita y solo haz clic en el centro con esta y el multibloque se formará, su uso es simplemente hacer clic en cualquier bloque del mismo formado para acceder a su inventario.
@@ -284,7 +294,7 @@ ezaciancraft.research_page.ROD_advanced_primal_staff.1=Con tu investigación ant
 
 ezaciancraft.research_page.MAGIC_ALLOY.1=Después de pensarlo mucho con poseer la perla primordial, te das cuenta que con tu nuevo material, aparte de aprovecharlo para crear otras cosas interesantes, viste que podrías usarlo para “pegar” el Taumio con el Metal Vacío y el Ensombrecido e así crear un metaloide como un conductor mágico muy fuerte pero duradero, de todas formas; la persistencia caliente del metal vacío es notable y aun padece del problema del Warp, pero con este material puedes crear cosas que no sean exclusivas de la magia.
 
-ezaciancraft.research_page.CAP_magic_alloy.1=Con tu nuevo material, creíste que sería factible con el metal vacío ensombrecido en crear un nuevo cubierto para tu varita, la cubierta tiene la capacidad de dar un descuento de 7.5% total, algo absurdamente inexpugnable pero entendible, llegar hasta aquí es simplemente para una persona dañada y loca como, yo... Taumaturgo... ¿¡cómo es siquiera posible!?
+ezaciancraft.research_page.CAP_magic_alloy.1=Con tu nuevo material, creíste que sería factible con el metal vacío ensombrecido en crear un nuevo cubierto para tu varita, la cubierta tiene la capacidad de dar un descuento de 7.5% total, algo absurdamente inexpugnable pero entendible, llegar hasta aquí es simplemente para una persona dañada y loca como, yo... Taumaturgo... ¿¡cómo es esto siquiera posible!?
 
 ezaciancraft.research_page.MAGIC_ALLOY_TRAVELLER_BOOTS.1=Como es de esperarse, tus pies se cansan a pesar de llevar las botas del viajero comunes, nosotros como es obvio no somos normales; y en este caso con el nuevo material has decidido el crear unas botas que te darán una comodidad y libertad sin igual. Imbuyendo varios materiales como el metal vacío ensombrecido y plumas y otras cosas más, consigues unas botas que te hacen saltar hasta 5 bloques y yendo a una velocidad de 24 bloques por segundo corriendo; ¡Son las botas definitivas!
 
@@ -294,8 +304,16 @@ ezaciancraft.research_page.MAGIC_ALLOY_JAR.1=Finalmente con tu nuevo material y 
 ezaciancraft.research_page.MAGIC_ALLOY_RESERVOIR.1=No enserio. ¿Porque te haces esto?<BR>Qué va, por lo menos puedes guardar 16384 de esencia de cualquier tipo por lo menos...
 
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.1=Despues de pensarlo demasiado, decidiste crear algo completamente necesario pero desquiciado a partes iguales, te pusiste a ver los bloques de alquimia y se te ocurrio el mejorar los bloques que usaste para crear el Horno Avanzado de Esencia.<BR>Y con eso acabaste con tu investigación el crear la versión experta, el cual es una amalgamación compuesta de las anteriores que permiten todo tipo de funciones y filtros.
-ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.2=Requeriste del uso de todos tus nuevos recursos para crearlo y con esto se te vino a la idea el usar este bloque para crear el alamacenamiento que simplemente deseate y que no te dejaba dormir.<BR>Áun asi, es posbile que este nuevo constructo pueda ser usado para otras cosas a futuro.
+ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.2=Requeriste del uso de todos tus nuevos recursos para crearlo y con esto se te vino a la idea el usar este bloque para crear el alamacenamiento que simplemente deseate y que no te dejaba dormir.<BR>Áun asi, es posible que este nuevo constructo pueda ser usado para otras cosas a futuro.
 ezaciancraft.research_page.ADVANCED_ESSENTIA_STORAGE.3=Y el como planteaste en tu idea en el uso principal de este bloque, es el poder crear un almacenamiento de esencia que es capaz de guardar cantidades absurdas de estas de forma separada y estable, junto con el hecho de tener múltiples interfaces que permiten su inserción por abajo y arriba su extracción, también este constructo absorbe la esencia que tenga más primero, pero puede absorber el resto sin problemas y usar tubos con filtros para insertar aspectos específicos al sistema.
+
+ezaciancraft.research_page.TRANSPARENT_TUBE.1=Después de usar un poco tus nuevas tuberías y haber investigado el aspecto de Vitreus te das cuenta de que manejar estos tubos sin saber que contienen a la vista se ha vuelto un lastre.<BR>Asique decidiste usar cristal como ingrediente principal afuera y añadir más aspectos primarios para crearlo, sorpresivamente funciona muy bien.<BR>Claramente el tubo funciona igual que un tubo ordinario, solo que puedes ver la esencia que contiene y a que dirección va por la succión.
+
+ezaciancraft.research_page.TUBE_PRESSURE_VALVE.1=Al final después de analizar a profundidad el funcionamiento a lo relacionado con todo el tema de sistema de tuberías y sus componentes, siempre notaste un problema con estos sistemas...<BR>Y tiene que ver con el manejo de la presión-succión, tener que gestionar todo de forma muy tosca es frustrante, pero luego recuerdas un objeto que podría ayudarte en todo esto.<BR>CLARO, los Fuelles Arcanos son la solución... Con esto combino las tuberías necesarias para crear...
+ezaciancraft.research_page.TUBE_PRESSURE_VALVE.2=Una Bomba de Succión.<BR>Su forma de funcionar es simple, en su menú aplicas la succión que contendrá la entrada de la red mientras que la salida siempre tendrá una succión baja no más de cero para sacar la esencia y se adapte a la otra red.<BR>También se puede usar como válvula y también esta se bloquea con Redstone y emite con un comparador cuanta presión tiene. Además de que se puede rotar como un Reservorio con el Clic de Acción y encima poder rotar la cara de la válvula con el Clic de Ataque en otra cara del bloque.<BR>Simplemente bello...
+
+ezaciancraft.research_page.UPGRADED_BUFFER_TUBE.1=Con obtener algo de cristalio y denotar la naturaleza tan falente de los Reguladores de Esencia en su capacidad, decidiste usar el material junto con Taumio para crear Reguladores que aguantan el cuádruple de su capacidad.<BR>Así que no mas atascos en tus sistemas nunca más...
+
 
 #container and screens
 ##Shadow V.M. Alchemy Furnace
@@ -305,6 +323,8 @@ gui.shadowAlchemyFurnace.burnProgress=Quemado:
 gui.shadowAlchemyFurnace.cookProgress=Progreso: 
 ## extended ARCAne workbench
 container.extendedArcaneWorkbench.title=Mesa de Trabajo Arcana Extendida
+## pump
+gui.tubePressureValve.title=Bomba de Succión
 
 #Aspects Description
 tc.aspect.spazio=Espacio, Volumen

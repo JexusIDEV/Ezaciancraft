@@ -6,7 +6,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.lib.world.ForgeDirectionHelper;
+import com.gabid.ezaciancraft.api.lib.world.ForgeDirectionHelper;
 
 import thaumcraft.api.TileThaumcraft;
 

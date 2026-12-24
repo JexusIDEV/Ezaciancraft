@@ -61,7 +61,7 @@ public class AlchemicalMixerTileEntityRenderer extends TileEntitySpecialRenderer
         GL11.glTranslated(x + 0.5, y - 0.5, z + 0.5);
         GL11.glRotatef(0f, 0f, 1f, 0f);
         this.renderStoredEssentia(te);
-        bindTexture(texturePath);
+        this.bindTexture(this.texturePath);
         this.model.renderDeco();
         this.model.renderContainer();
         GL11.glPopMatrix();

@@ -22,5 +22,7 @@ public abstract class EzacianCommonProxy {
 
     public abstract WorldClient getClientLevel();
 
+    public abstract boolean isPlayerOnCreativeMode();
+
     public abstract void registerDisplayClientStuff();
 }

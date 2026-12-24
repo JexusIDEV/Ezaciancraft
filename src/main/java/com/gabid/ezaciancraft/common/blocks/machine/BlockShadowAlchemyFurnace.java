@@ -23,8 +23,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.gabid.ezaciancraft.CoreMod;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftGUIContainerEvent;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityShadowAlchemyFurnace;
-import com.gabid.ezaciancraft.registry.EzacianCraftGUIContainerEvent;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

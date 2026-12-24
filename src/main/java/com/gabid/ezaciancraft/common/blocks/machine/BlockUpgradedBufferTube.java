@@ -12,21 +12,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
-import net.minecraft.util.MathHelper;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import net.minecraftforge.client.event.DrawBlockHighlightEvent;
 
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityUpgradedBufferTube;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import thaumcraft.codechicken.lib.raytracer.RayTracer;
 import thaumcraft.common.blocks.BlockTube;
-import thaumcraft.common.items.relics.ItemResonator;
-import thaumcraft.common.items.wands.ItemWandCasting;
 
 public class BlockUpgradedBufferTube extends BlockTube {
 

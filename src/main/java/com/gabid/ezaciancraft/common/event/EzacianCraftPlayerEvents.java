@@ -3,7 +3,7 @@ package com.gabid.ezaciancraft.common.event;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
-import com.gabid.ezaciancraft.registry.EzacianCraftItems;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftItems;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 

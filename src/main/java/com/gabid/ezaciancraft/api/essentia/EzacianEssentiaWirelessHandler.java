@@ -18,6 +18,7 @@ import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomJarFillableTE;
+import com.gabid.ezaciancraft.api.common.blocks.tileentity.EzacianCustomReservoirTE;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceInput;
 import com.gabid.ezaciancraft.common.blocks.tileentity.TileEntityWirelessEssentiaInterfaceOutput;
 
@@ -30,6 +31,7 @@ import thaumcraft.api.aspects.IAspectSource;
 import thaumcraft.api.aspects.IEssentiaTransport;
 import thaumcraft.common.lib.network.PacketHandler;
 import thaumcraft.common.lib.network.fx.PacketFXEssentiaSource;
+import thaumcraft.common.tiles.TileEssentiaReservoir;
 import thaumcraft.common.tiles.TileJarFillable;
 import thaumcraft.common.tiles.TileMirrorEssentia;
 import thaumcraft.common.tiles.TileTube;
@@ -137,6 +139,10 @@ public class EzacianEssentiaWirelessHandler {
             capacity = ((TileJarFillable) sourceTE).maxAmount;
         } else if (sourceTE instanceof EzacianCustomJarFillableTE) {
             capacity = ((EzacianCustomJarFillableTE) sourceTE).getMaxAmount();
+        } else if (sourceTE instanceof TileEssentiaReservoir reservoir) {
+            capacity = reservoir.maxAmount;
+        } else if (sourceTE instanceof EzacianCustomReservoirTE reservoir) {
+            capacity = reservoir.maxAmount;
         }
 
         return capacity;

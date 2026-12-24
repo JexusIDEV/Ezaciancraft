@@ -35,6 +35,11 @@ public class EzacianServerProxy extends EzacianCommonProxy {
     }
 
     @Override
+    public boolean isPlayerOnCreativeMode() {
+        return false;
+    }
+
+    @Override
     public void registerDisplayClientStuff() {
 
     }

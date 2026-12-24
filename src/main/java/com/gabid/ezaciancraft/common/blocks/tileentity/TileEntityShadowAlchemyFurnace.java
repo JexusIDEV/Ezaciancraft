@@ -19,7 +19,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.gabid.ezaciancraft.lib.nbt.NBTHelper;
+import com.gabid.ezaciancraft.api.lib.nbt.NBTHelper;
 
 import lombok.Getter;
 import lombok.Setter;
