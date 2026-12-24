@@ -1,0 +1,7 @@
+// Redirect Maven Central to Google's official mirror to avoid HTTP 429 rate limits on GitHub Actions.
+repositories.all { repo ->
+    if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository &&
+        repo.url?.toString()?.startsWith('https://repo.maven.apache.org/maven2')) {
+        repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+}
