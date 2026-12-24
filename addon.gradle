@@ -7,4 +7,7 @@ repositories.all { repo ->
 }
 
 // Diagnostic only: print token lengths (never values) so CI publish steps show what Gradle received.
-println "PUBLISH_TOKEN_DIAG: MODRINTH_TOKEN length=${System.getenv('MODRINTH_TOKEN')?.length() ?: -1}, CURSEFORGE_TOKEN length=${System.getenv('CURSEFORGE_TOKEN')?.length() ?: -1}"
+def mrLen = System.getenv('MODRINTH_TOKEN')?.length() ?: -1
+def cfLen = System.getenv('CURSEFORGE_TOKEN')?.length() ?: -1
+println "PUBLISH_TOKEN_DIAG: MODRINTH_TOKEN length=${mrLen}, CURSEFORGE_TOKEN length=${cfLen}"
+println "::notice::PUBLISH_TOKEN_DIAG tasks=${gradle.startParameter.taskNames} MODRINTH=${mrLen} CURSEFORGE=${cfLen}"
