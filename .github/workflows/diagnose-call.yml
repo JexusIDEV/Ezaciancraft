@@ -1,0 +1,26 @@
+name: Diagnose inherited secrets
+
+on:
+  workflow_call:
+    secrets:
+      CURSEFORGE_TOKEN:
+        required: false
+      MODRINTH_TOKEN:
+        required: false
+
+jobs:
+  check-inherited:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check inherited secrets (values never printed)
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          echo "IN CALLED WORKFLOW:"
+          echo "MODRINTH_TOKEN present: ${{ secrets.MODRINTH_TOKEN != '' }} (length ${#MODRINTH_TOKEN})"
+          echo "CURSEFORGE_TOKEN present: ${{ secrets.CURSEFORGE_TOKEN != '' }} (length ${#CURSEFORGE_TOKEN})"
+          echo "CurseForge API status: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions)"
+          echo "Modrinth API status: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"

@@ -25,6 +25,11 @@ jobs:
           echo "CurseForge API status: $(curl -s -o /dev/null -w '%{http_code}' -H "X-Api-Token: $CURSEFORGE_TOKEN" https://minecraft.curseforge.com/api/game/versions)"
           echo "Modrinth API status: $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: $MODRINTH_TOKEN" https://api.modrinth.com/v2/user)"
 
+  diagnose-inherit:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/diagnose-call.yml
+    secrets: inherit
+
   release-tags:
     if: github.event_name != 'workflow_dispatch'
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/release-tags.yml@master
